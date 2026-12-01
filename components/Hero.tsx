@@ -1,39 +1,37 @@
 import { AppWindow } from "./AppWindow";
 import { site } from "@/lib/site";
+import { rich, fill } from "@/lib/rich";
+import type { Dict } from "@/lib/i18n";
 
-export function Hero() {
+export function Hero({ t }: { t: Dict }) {
+  const h = t.hero;
   return (
     <section className="hero" id="top">
       <div className="hero-glow" aria-hidden="true" />
       <div className="wrap hero-copy">
         <p className="eyebrow">
-          <span className="pulse" /> App de bureau · 100 % hors ligne · version {site.version}
+          <span className="pulse" /> {fill(h.eyebrow, { version: site.version })}
         </p>
-        <h1>
-          Vos meilleurs prompts méritent mieux qu&apos;un onglet <em>sans titre</em>.
-        </h1>
-        <p className="lede">
-          Promptolog est l&apos;endroit où vous écrivez vos prompts à l&apos;avance, les rangez par projet et les
-          retrouvez en une seconde. Au bureau, dans le train ou à 10&nbsp;000&nbsp;mètres sans Wi-Fi.
-        </p>
+        <h1>{rich(h.title)}</h1>
+        <p className="lede">{h.lede}</p>
         <div className="cta-row">
           <a className="btn btn-primary" href={site.downloads.mac}>
-            <AppleIcon /> Télécharger pour macOS
+            <AppleIcon /> {h.ctaMac}
           </a>
           <a className="btn btn-ghost" href="#comment">
-            Voir comment ça marche
+            {h.ctaHow}
           </a>
         </div>
-        <p className="fine">Aussi pour Windows et Linux · Sans compte · Vos prompts restent des fichiers texte</p>
+        <p className="fine">{h.fine}</p>
       </div>
       <div className="wrap-wide hero-stage">
         <div className="float float-a" aria-hidden="true">
-          <kbd>⌘⇧C</kbd> Copié, marqué comme utilisé
+          <kbd>⌘⇧C</kbd> {h.floatCopy}
         </div>
         <div className="float float-b" aria-hidden="true">
-          <span className="plane">✈</span> Mode avion : tout fonctionne
+          <span className="plane">✈</span> {h.floatPlane}
         </div>
-        <AppWindow />
+        <AppWindow demo={t.demo} />
       </div>
     </section>
   );

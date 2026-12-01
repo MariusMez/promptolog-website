@@ -2,31 +2,32 @@
 
 import { useState } from "react";
 import { Reveal } from "./Reveal";
+import { rich } from "@/lib/rich";
+import type { Dict } from "@/lib/i18n";
 
 const SHOTS = [
-  { id: "sombre", label: "Éditeur", src: "/screens/editeur-sombre.webp", alt: "Promptolog en thème sombre : projets, liste des prompts à utiliser, éditeur" },
-  { id: "clair", label: "Thème clair", src: "/screens/editeur-clair.webp", alt: "Promptolog en thème clair, un prompt sélectionné avec ses tags" },
-  { id: "activite", label: "Activité", src: "/screens/activite.webp", alt: "La page Activité : calendrier des prompts écrits, heures, jours et sessions de travail" },
-  { id: "import", label: "Import", src: "/screens/import-regroupement.webp", alt: "Revue d'un import avec les projets suggérés" },
-  { id: "cyber", label: "Thème Cyberpunk", src: "/screens/theme-cyberpunk.webp", alt: "Le thème Cyberpunk : jaune sur noir, coins coupés" },
-];
+  { id: "dark", src: "/screens/editeur-sombre.webp" },
+  { id: "light", src: "/screens/editeur-clair.webp" },
+  { id: "activity", src: "/screens/activite.webp" },
+  { id: "import", src: "/screens/import-regroupement.webp" },
+  { id: "cyber", src: "/screens/theme-cyberpunk.webp" },
+] as const;
 
-export function Tour() {
+export function Tour({ t }: { t: Dict }) {
   const [i, setI] = useState(0);
+  const tt = t.tour;
   return (
     <section className="section tour" id="visite">
       <div className="wrap">
         <Reveal className="head-center">
-          <p className="kicker">Visite guidée</p>
-          <h2>
-            L&apos;application, <em>telle quelle</em>.
-          </h2>
-          <p className="sub">De vraies captures, avec la bibliothèque de démonstration. Trois thèmes, dont un qui ne passe pas inaperçu.</p>
+          <p className="kicker">{tt.kicker}</p>
+          <h2>{rich(tt.title)}</h2>
+          <p className="sub">{tt.sub}</p>
         </Reveal>
-        <div className="tour-tabs" role="tablist" aria-label="Captures d'écran">
+        <div className="tour-tabs" role="tablist" aria-label={tt.aria}>
           {SHOTS.map((s, k) => (
             <button key={s.id} role="tab" aria-selected={k === i} className={k === i ? "on" : ""} onClick={() => setI(k)}>
-              {s.label}
+              {tt.shots[s.id].label}
             </button>
           ))}
         </div>
@@ -43,7 +44,7 @@ export function Tour() {
               <img
                 key={s.id}
                 src={s.src}
-                alt={s.alt}
+                alt={tt.shots[s.id].alt}
                 width={1280}
                 height={800}
                 loading={k === 0 ? "eager" : "lazy"}

@@ -1,66 +1,65 @@
 import { Reveal } from "./Reveal";
+import { rich } from "@/lib/rich";
+import type { Dict } from "@/lib/i18n";
 
-export function Offline() {
+export function Offline({ t }: { t: Dict }) {
+  const o = t.offline;
+  const pass = o.pass;
+  const f = o.files;
   return (
     <section className="section offline" id="hors-ligne">
       <div className="wrap split">
         <Reveal className="split-text">
-          <p className="kicker">Hors ligne, pour de vrai</p>
-          <h2>
-            Écrivez au-dessus des nuages. <em>Collez à l&apos;atterrissage.</em>
-          </h2>
-          <p>
-            Promptolog n&apos;a pas besoin d&apos;Internet. Pas de compte, pas de serveur, pas de synchronisation
-            imposée. Le seul appel réseau possible va vers votre propre Ollama, sur votre propre machine, et seulement si
-            vous le voulez.
-          </p>
+          <p className="kicker">{o.kicker}</p>
+          <h2>{rich(o.title)}</h2>
+          <p>{o.text}</p>
           <ul className="checks">
-            <li>Aucun compte à créer, aucune donnée envoyée</li>
-            <li>Polices et ressources embarquées : rien n&apos;est chargé en ligne</li>
-            <li>Accès aux fichiers limité à votre dossier personnel</li>
+            {o.checks.map((c) => (
+              <li key={c}>{c}</li>
+            ))}
           </ul>
         </Reveal>
         <Reveal className="pass-wrap" delay={120}>
-          <div className="pass" aria-label="Carte d'embarquement illustrative : 23 prompts écrits pendant un vol Paris – San Francisco sans Wi-Fi">
+          <div className="pass" role="img" aria-label={pass.aria}>
             <div className="pass-main">
               <div className="pass-top">
                 <span className="pass-brand">Promptolog Air</span>
-                <span className="pass-class">Mode avion</span>
+                <span className="pass-class">{pass.mode}</span>
               </div>
               <div className="pass-route">
                 <div>
                   <b>CDG</b>
-                  <span>Paris</span>
+                  <span>{pass.from}</span>
                 </div>
                 <div className="pass-line" aria-hidden="true">
                   <span>✈</span>
                 </div>
                 <div>
                   <b>SFO</b>
-                  <span>San Francisco</span>
+                  <span>{pass.to}</span>
                 </div>
               </div>
               <div className="pass-grid">
                 <div>
-                  <span>Vol</span>
+                  <span>{pass.flight}</span>
                   <b>PL 011</b>
                 </div>
                 <div>
-                  <span>Durée</span>
-                  <b>11 h 05</b>
+                  <span>{pass.duration}</span>
+                  <b>{pass.durationValue}</b>
                 </div>
                 <div>
-                  <span>Wi-Fi</span>
-                  <b>Aucun</b>
+                  <span>{pass.wifi}</span>
+                  <b>{pass.wifiValue}</b>
                 </div>
                 <div>
-                  <span>Prompts écrits</span>
+                  <span>{pass.written}</span>
                   <b className="hl">23</b>
                 </div>
               </div>
             </div>
             <div className="pass-stub" aria-hidden="true">
-              <span>Siège</span>
+              <span>{pass.seat}</span>
               <b>14A</b>
               <div className="barcode" />
             </div>
@@ -70,19 +69,10 @@ export function Offline() {
 
       <div className="wrap split split-rev">
         <Reveal className="split-text">
-          <p className="kicker">Vos fichiers, vos règles</p>
-          <h2>
-            Un prompt, <em>un fichier texte</em>.
-          </h2>
-          <p>
-            Chaque prompt est un simple fichier <code>.txt</code>, rangé dans un dossier par projet. Pas de format
-            propriétaire, pas de base de données : ouvrez-les avec n&apos;importe quel éditeur, versionnez-les avec Git,
-            synchronisez-les avec iCloud Drive ou Dropbox.
-          </p>
-          <p className="muted">
-            Supprimer, c&apos;est déplacer dans <code>_trash/</code>. L&apos;app n&apos;efface jamais un prompt qui contient
-            du texte.
-          </p>
+          <p className="kicker">{f.kicker}</p>
+          <h2>{rich(f.title)}</h2>
+          <p>{rich(f.text)}</p>
+          <p className="muted">{rich(f.trash)}</p>
           <div className="sync">
             <span>iCloud Drive</span>
             <span>Dropbox</span>
@@ -99,21 +89,19 @@ export function Offline() {
             </span>
             <span>~/Promptolog</span>
           </div>
-          <pre aria-label="Arborescence du dossier Promptolog">
+          <pre aria-label={f.treeAria}>
             <span className="d">~/Promptolog/</span>
             {"\n"}├── <span className="d">Inbox/</span>
-            {"\n"}├── <span className="d">Facturo/</span>
-            {"\n"}│   ├── <span className="f">2026-11-30 1655 Corrige le total TTC.txt</span>
-            {"\n"}│   ├── <span className="f">2026-11-30 1236 Export CSV des factures.txt</span>
+            {"\n"}├── <span className="d">{f.tree.project1}/</span>
+            {"\n"}│   ├── <span className="f">{f.tree.file1}</span>
+            {"\n"}│   ├── <span className="f">{f.tree.file2}</span>
             {"\n"}│   └── <span className="m">_promptolog.json</span>
-            {"\n"}├── <span className="d">Site vitrine/</span>
-            {"\n"}│   └── <span className="f">2026-12-01 0914 Section tarifs.txt</span>
+            {"\n"}├── <span className="d">{f.tree.project2}/</span>
+            {"\n"}│   └── <span className="f">{f.tree.file3}</span>
             {"\n"}├── <span className="m">_tags.json</span>
             {"\n"}└── <span className="m">_trash/</span>
           </pre>
-          <div className="tree-note">
-            Le fichier contient le prompt, <b>et rien d&apos;autre</b> : exactement ce que vous collerez.
-          </div>
+          <div className="tree-note">{rich(f.note)}</div>
         </Reveal>
       </div>
     </section>

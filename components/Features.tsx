@@ -1,30 +1,26 @@
 import { Reveal } from "./Reveal";
+import { rich } from "@/lib/rich";
+import type { Dict } from "@/lib/i18n";
 
-export function Features() {
+const TAG_COLORS = ["var(--t-red)", "var(--t-yellow)", "var(--t-blue)", "var(--t-green)", "var(--t-pink)", "var(--t-teal)", "var(--t-purple)", "var(--t-orange)"];
+
+export function Features({ t }: { t: Dict }) {
+  const f = t.features;
   return (
     <section className="section" id="fonctionnalites">
       <div className="wrap">
         <Reveal className="head-center">
-          <p className="kicker">Fonctionnalités</p>
-          <h2>
-            Tout ce qu&apos;il faut. <em>Rien de plus.</em>
-          </h2>
-          <p className="sub">
-            Pas de base de données, pas de champs à remplir, pas de statuts à gérer. Juste ce qui vous fait gagner du
-            temps entre l&apos;idée et le moment de la coller.
-          </p>
+          <p className="kicker">{f.kicker}</p>
+          <h2>{rich(f.title)}</h2>
+          <p className="sub">{f.sub}</p>
         </Reveal>
 
         <div className="bento">
           <Reveal className="card card-wide card-capture">
             <div className="card-copy">
-              <span className="tag-k">Capture</span>
-              <h3>Une idée ? Notée en deux secondes, depuis n&apos;importe quelle app.</h3>
-              <p>
-                Le brouillon est toujours là, sous la liste. Depuis n&apos;importe quelle application,{" "}
-                <kbd>Ctrl</kbd> <kbd>Alt</kbd> <kbd>N</kbd> fait apparaître Promptolog, curseur prêt.{" "}
-                <kbd>⌘↵</kbd> range la note dans l&apos;Inbox sans quitter ce que vous lisiez. On classe plus tard.
-              </p>
+              <span className="tag-k">{f.capture.k}</span>
+              <h3>{f.capture.title}</h3>
+              <p>{rich(f.capture.text)}</p>
             </div>
             <div className="viz-capture" aria-hidden="true">
               <div className="keys">
@@ -35,7 +31,7 @@ export function Features() {
               <div className="capture-box">
                 <div className="capture-label">Scratchpad</div>
                 <div className="capture-text">
-                  prompt : résumer chaque matin les tickets ouverts la veille<span className="caret" />
+                  {f.capture.sample}<span className="caret" />
                 </div>
                 <div className="capture-foot">
                   <span>⌘↵ saves it to the Inbox</span>
@@ -46,53 +42,47 @@ export function Features() {
           </Reveal>
 
           <Reveal className="card" delay={80}>
-            <span className="tag-k">Recherche</span>
-            <h3>Tous vos projets, une seule recherche.</h3>
-            <p>Accents, majuscules, mots partiels : peu importe. Les tags et noms de projets comptent aussi.</p>
+            <span className="tag-k">{f.search.k}</span>
+            <h3>{f.search.title}</h3>
+            <p>{f.search.text}</p>
             <div className="viz-search" aria-hidden="true">
               <div className="s-field">
-                ⌕ <span>factur tva</span>
+                ⌕ <span>{f.search.query}</span>
               </div>
-              <div className="s-row">
-                Corrige le total TTC de la <mark>factur</mark>e quand le taux de <mark>TVA</mark> change
-              </div>
-              <div className="s-row">
-                Export CSV des <mark>factur</mark>es par client, montants hors <mark>TVA</mark>
-              </div>
+              {f.search.rows.map((r) => (
+                <div key={r} className="s-row">
+                  {rich(r)}
+                </div>
+              ))}
             </div>
           </Reveal>
 
           <Reveal className="card" delay={160}>
-            <span className="tag-k">Déjà écrit ?</span>
-            <h3>Fini les doublons.</h3>
-            <p>Pendant que vous écrivez, Promptolog signale les anciens prompts qui partagent l&apos;essentiel de vos mots-clés.</p>
+            <span className="tag-k">{f.similar.k}</span>
+            <h3>{f.similar.title}</h3>
+            <p>{f.similar.text}</p>
             <div className="viz-similar" aria-hidden="true">
-              <div className="sim-text">
-                J&apos;aimerais un <mark>export CSV</mark> des <mark>factures</mark> filtrées par <mark>client</mark>…
-              </div>
+              <div className="sim-text">{rich(f.similar.sample)}</div>
               <div className="sim-hint">
-                <span className="sim-dot" /> Already written? <u>Il faudrait un export CSV des factures…</u>
+                <span className="sim-dot" /> Already written? <u>{f.similar.found}</u>
               </div>
             </div>
           </Reveal>
 
           <Reveal className="card" delay={0}>
-            <span className="tag-k">Réutilisables</span>
-            <h3>Vos prompts fétiches, dans la barre des menus.</h3>
-            <p>
-              Marquez un prompt « Reusable » : il reste en tête de son projet et se copie depuis l&apos;icône de la
-              barre des menus, sans ouvrir la fenêtre.
-            </p>
+            <span className="tag-k">{f.reusable.k}</span>
+            <h3>{f.reusable.title}</h3>
+            <p>{f.reusable.text}</p>
             <div className="viz-menubar" aria-hidden="true">
               <div className="mb-bar">
                 <span className="mb-icon">&gt;_</span>
               </div>
               <div className="mb-menu">
                 <div className="mb-h">Reusable</div>
-                <div className="mb-i">Écris une issue GitHub pour cette demande…</div>
-                <div className="mb-i is-hover">Relis ce texte et corrige les fautes…</div>
+                <div className="mb-i">{f.reusable.items[0]}</div>
+                <div className="mb-i is-hover">{f.reusable.items[1]}</div>
                 <div className="mb-h">To use</div>
-                <div className="mb-i">Section tarifs : comparer trois offres</div>
+                <div className="mb-i">{f.reusable.items[2]}</div>
                 <div className="mb-sep" />
                 <div className="mb-i">New prompt…</div>
               </div>
@@ -100,20 +90,11 @@ export function Features() {
           </Reveal>
 
           <Reveal className="card" delay={0}>
-            <span className="tag-k">Tags</span>
-            <h3>Des couleurs qui traversent les projets.</h3>
-            <p>« bug », « idée », « doc »… Un clic pour poser un tag, un clic dans la barre latérale pour filtrer.</p>
+            <span className="tag-k">{f.tags.k}</span>
+            <h3>{f.tags.title}</h3>
+            <p>{f.tags.text}</p>
             <div className="viz-tags" aria-hidden="true">
-              {[
-                ["bug", "var(--t-red)"],
-                ["idée", "var(--t-yellow)"],
-                ["doc", "var(--t-blue)"],
-                ["client", "var(--t-green)"],
-                ["perso", "var(--t-pink)"],
-                ["infra", "var(--t-teal)"],
-                ["veille", "var(--t-purple)"],
-                ["urgent", "var(--t-orange)"],
-              ].map(([l, c]) => (
+              {f.tags.list.map((l, i) => [l, TAG_COLORS[i % TAG_COLORS.length]]).map(([l, c]) => (
                 <span key={l} className="chip big" style={{ "--tag": c } as React.CSSProperties}>
                   {l}
                 </span>
@@ -122,18 +103,15 @@ export function Features() {
           </Reveal>
 
           <Reveal className="card" delay={80}>
-            <span className="tag-k">Ollama, en local</span>
-            <h3>Un regard critique, sans rien envoyer.</h3>
-            <p>
-              Avec un serveur Ollama sur votre machine, « What is missing? » liste ce qu&apos;une IA devrait deviner, et
-              « Improve » propose une réécriture. Rien ne change sans votre accord.
-            </p>
+            <span className="tag-k">{f.ollama.k}</span>
+            <h3>{f.ollama.title}</h3>
+            <p>{f.ollama.text}</p>
             <div className="viz-ollama" aria-hidden="true">
               <div className="ol-h">What is missing?</div>
               <ol>
-                <li>Quel format de sortie attends-tu : tableau ou liste ?</li>
-                <li>Pour quel public sont écrites ces offres ?</li>
-                <li>Faut-il afficher des prix réels ou fictifs ?</li>
+                {f.ollama.questions.map((q) => (
+                  <li key={q}>{q}</li>
+                ))}
               </ol>
               <div className="ol-actions">
                 <span className="mini-btn primary">Add to my prompt</span>
@@ -143,12 +121,9 @@ export function Features() {
           </Reveal>
 
           <Reveal className="card" delay={160}>
-            <span className="tag-k">Vos outils IA</span>
-            <h3>Récupérez ce que vous avez tapé ailleurs.</h3>
-            <p>
-              Promptolog peut lire l&apos;historique local de Claude Code, Codex et Gemini CLI et en importer vos prompts,
-              rien d&apos;autre : ni réponses, ni sorties d&apos;outils.
-            </p>
+            <span className="tag-k">{f.sources.k}</span>
+            <h3>{f.sources.title}</h3>
+            <p>{f.sources.text}</p>
             <div className="viz-sources" aria-hidden="true">
               {[
                 ["Claude Code", "~/.claude/history.jsonl", true],
@@ -166,26 +141,20 @@ export function Features() {
 
           <Reveal className="card card-wide card-import">
             <div className="card-copy">
-              <span className="tag-k">Import</span>
-              <h3>Collez vos vieux onglets. Promptolog fait le tri.</h3>
-              <p>
-                Collez le contenu d&apos;un ou plusieurs onglets : le texte est découpé en prompts, puis regroupé en
-                projets suggérés, d&apos;après les mots-clés et les adresses web qu&apos;ils partagent. Hors ligne,
-                instantané. Vous renommez, déplacez, fusionnez, puis vous importez.
-              </p>
-              <p className="note">
-                Bonus : une formulation qui revient trois fois ou plus est repérée et proposée comme prompt réutilisable.
-              </p>
+              <span className="tag-k">{f.import.k}</span>
+              <h3>{f.import.title}</h3>
+              <p>{f.import.text}</p>
+              <p className="note">{f.import.note}</p>
             </div>
             <figure className="shot shot-tilt">
-              <img src="/screens/import-regroupement.webp" alt="Revue d'un import : sept prompts collés, regroupés en trois projets suggérés" loading="lazy" width={1280} height={800} />
+              <img src="/screens/import-regroupement.webp" alt={f.import.alt} loading="lazy" width={1280} height={800} />
             </figure>
           </Reveal>
 
           <Reveal className="card card-wide2">
-            <span className="tag-k">Activité</span>
-            <h3>Voyez comment vous travaillez.</h3>
-            <p>Prompts écrits par jour, heures et jours préférés, sessions de travail : une page entière, calculée sur votre machine.</p>
+            <span className="tag-k">{f.activity.k}</span>
+            <h3>{f.activity.title}</h3>
+            <p>{f.activity.text}</p>
             <Heatmap />
           </Reveal>
         </div>

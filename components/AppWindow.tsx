@@ -1,34 +1,23 @@
 "use client";
 
 import { useEffect, useState } from "react";
+import type { Dict } from "@/lib/i18n";
 
 /*
  * Animated replica of the real Promptolog window (labels as in the app, which is in English).
  * A prompt is typed, the "Already written?" hint appears, Copy marks it as used, and the next one starts.
  */
 
-type Demo = { title: string; body: string; similar: string; tag?: { label: string; color: string } };
-
-const DEMOS: Demo[] = [
-  {
-    title: "Section tarifs : comparer trois offres",
-    body:
-      "Tu es designer produit. Propose une section tarifs pour une app de bureau, avec trois offres comparées en tableau.\n\nContraintes :\n- ton direct, en français\n- contraste AA minimum\n- six lignes maximum par offre",
-    similar: "Tableau comparatif des offres",
-    tag: { label: "idée", color: "var(--t-yellow)" },
-  },
-  {
-    title: "Corrige le total TTC de la facture",
-    body:
-      "Sur la page /invoices/1842, le total TTC n'est pas recalculé quand je change le taux de TVA d'une ligne.\n\nCorrige le calcul et ajoute un test qui couvre le changement de taux.",
-    similar: "Bug d'arrondi sur la TVA",
-    tag: { label: "bug", color: "var(--t-red)" },
-  },
-];
-
 type Phase = "typing" | "wait" | "copy" | "next";
 
-export function AppWindow() {
+export function AppWindow({ demo: t }: { demo: Dict["demo"] }) {
+  const DEMOS = t.prompts.map((p) => ({
+    ...p,
+    tag:
+      p.tag === "bug"
+        ? { label: "bug", color: "var(--t-red)" }
+        : { label: t.tagIdea, color: "var(--t-yellow)" },
+  }));
   const [demo, setDemo] = useState(0);
   const [chars, setChars] = useState(0);
   const [phase, setPhase] = useState<Phase>("typing");
@@ -80,7 +69,7 @@ export function AppWindow() {
   const words = typed.trim() ? typed.trim().split(/\s+/).length : 0;
 
   return (
-    <div className={`app ${phase === "next" ? "app-swap" : ""}`} role="img" aria-label="Aperçu animé de l'application Promptolog : un prompt est écrit, puis copié">
+    <div className={`app ${phase === "next" ? "app-swap" : ""}`} role="img" aria-label={t.label}>
       <div className="app-bar">
         <span className="dots" aria-hidden="true">
           <i />
@@ -100,7 +89,7 @@ export function AppWindow() {
           </div>
           <div className="side-label">Projects</div>
           <div className="side-item is-active">
-            <span className="chev">›</span>Site vitrine<span className="side-count">{used ? 2 : 3}</span>
+            <span className="chev">›</span>{t.project}<span className="side-count">{used ? 2 : 3}</span>
           </div>
           <div className="side-item">
             <span className="chev">›</span>Facturo<span className="side-count">2</span>
@@ -134,28 +123,28 @@ export function AppWindow() {
             <span className="list-search">Search all prompts ⌘K</span>
             <span className="list-new">New prompt</span>
           </div>
-          <div className="list-title">Site vitrine</div>
+          <div className="list-title">{t.project}</div>
           <div className="list-group">Reusable (1)</div>
-          <Row kind="reusable" title="Relis ce texte et corrige les fautes, sans toucher au ton" meta="Nov 16" />
+          <Row project={t.project} kind="reusable" title={t.reusable} meta="Nov 16" />
           <div className="list-group">To use ({used ? 2 : 3})</div>
-          {!used && <Row kind="todo" title={title || "New prompt"} meta="Now" active tag={d.tag} />}
-          <Row kind="todo" title="Hero : trois variantes d'accroche" meta="Today 14:02" tag={{ label: "idée", color: "var(--t-yellow)" }} />
-          <Row kind="todo" title="Audit SEO de la page d'accueil" meta="Yesterday" />
+          {!used && <Row project={t.project} kind="todo" title={title || "New prompt"} meta="Now" active tag={d.tag} />}
+          <Row project={t.project} kind="todo" title={t.todo1} meta="Today 14:02" tag={{ label: t.tagIdea, color: "var(--t-yellow)" }} />
+          <Row project={t.project} kind="todo" title={t.todo2} meta="Yesterday" />
           <div className="list-group">Used</div>
-          {used && <Row kind="used" title={title} meta="Just now" active fresh tag={d.tag} />}
-          <Row kind="used" title="Composant FAQ accessible" meta="Mon" />
+          {used && <Row project={t.project} kind="used" title={title} meta="Just now" active fresh tag={d.tag} />}
+          <Row project={t.project} kind="used" title={t.used1} meta="Mon" />
           <div className="scratch">
             <div className="scratch-label">
               Scratchpad <span>⌘J</span>
             </div>
-            <div className="scratch-box">idée : prompt pour les captures d&apos;écran…</div>
+            <div className="scratch-box">{t.scratch}</div>
           </div>
         </section>
 
         <section className="app-editor">
           <div className="editor-head">
             <span className="ed-label">Project</span>
-            <span className="ed-select">Site vitrine</span>
+            <span className="ed-select">{t.project}</span>
             <span className="ed-date">Written today</span>
             <span className="ed-spacer" />
             <span className="ed-btn">Reusable</span>
@@ -165,7 +154,7 @@ export function AppWindow() {
             <span className="ed-label">Tags</span>
             {[
               ["bug", "var(--t-red)"],
-              ["idée", "var(--t-yellow)"],
+              [t.tagIdea, "var(--t-yellow)"],
               ["doc", "var(--t-blue)"],
             ].map(([l, c]) => (
               <span key={l} className={`ed-tag ${d.tag?.label === l && chars > 20 ? "is-on" : ""}`} style={{ "--tag": c } as React.CSSProperties}>
@@ -201,7 +190,9 @@ function Row({
   active,
   fresh,
   tag,
+  project,
 }: {
+  project: string;
   kind: "reusable" | "todo" | "used";
   title: string;
   meta: string;
@@ -217,7 +208,7 @@ function Row({
       <span className="row-main">
         <span className="row-title">{title}</span>
         <span className="row-meta">
-          <b>Site vitrine</b> {meta}
+          <b>{project}</b> {meta}
           {tag && (
             <span className="chip" style={{ "--tag": tag.color } as React.CSSProperties}>
               {tag.label}

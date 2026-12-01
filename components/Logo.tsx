@@ -8,9 +8,9 @@ export function LogoMark({ size = 28 }: { size?: number }) {
   );
 }
 
-export function Logo() {
+export function Logo({ label }: { label: string }) {
   return (
-    <a href="#top" className="logo" aria-label="Promptolog, retour en haut">
+    <a href="#top" className="logo" aria-label={label}>
       <LogoMark />
       <span>Promptolog</span>
     </a>
