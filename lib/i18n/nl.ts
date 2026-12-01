@@ -222,6 +222,8 @@ export const nl: Dict = {
     sub: "Geen account, geen verbinding. Versie {version}.",
     mac: "Downloaden voor macOS",
     others: "Ook beschikbaar voor {windows} en {linux}",
+    source: "Open source, onder de GPL v3-licentie. {github}",
+    sourceLink: "Bekijk de code op GitHub",
   },
   footer: {
     tagline: "Offline geschreven, met zorg.",

@@ -233,6 +233,8 @@ export const hi: Dict = {
     sub: "कोई अकाउंट नहीं, कोई कनेक्शन नहीं। संस्करण {version}।",
     mac: "macOS के लिए डाउनलोड करें",
     others: "{windows} और {linux} के लिए भी उपलब्ध",
+    source: "ओपन सोर्स, GPL v3 लाइसेंस के तहत। {github}",
+    sourceLink: "GitHub पर कोड देखें",
   },
   footer: {
     tagline: "ऑफ़लाइन लिखा गया, ध्यान से।",

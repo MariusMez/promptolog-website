@@ -222,6 +222,8 @@ export const tr: Dict = {
     sub: "Hesap yok, bağlantı yok. Sürüm {version}.",
     mac: "macOS için indir",
     others: "{windows} ve {linux} için de mevcut",
+    source: "Açık kaynak, GPL v3 lisansıyla. {github}",
+    sourceLink: "Kodu GitHub'da görün",
   },
   footer: {
     tagline: "Çevrimdışı ve özenle yazıldı.",

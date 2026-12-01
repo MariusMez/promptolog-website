@@ -233,6 +233,8 @@ export const ar: Dict = {
     sub: "بلا حساب، بلا اتصال. الإصدار {version}.",
     mac: "التنزيل لنظام macOS",
     others: "متوفر أيضًا لـ {windows} و{linux}",
+    source: "مفتوح المصدر، برخصة GPL v3. {github}",
+    sourceLink: "اطّلع على الشيفرة على GitHub",
   },
   footer: {
     tagline: "كُتب بلا إنترنت، بعناية.",

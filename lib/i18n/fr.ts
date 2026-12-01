@@ -234,6 +234,8 @@ export const fr = {
     sub: "Sans compte, sans connexion. Version {version}.",
     mac: "Télécharger pour macOS",
     others: "Aussi disponible pour {windows} et {linux}",
+    source: "Open source, sous licence GPL v3. {github}",
+    sourceLink: "Voir le code sur GitHub",
   },
   footer: {
     tagline: "Écrit hors ligne, avec soin.",

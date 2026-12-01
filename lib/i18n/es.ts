@@ -233,6 +233,8 @@ export const es: Dict = {
     sub: "Sin cuenta, sin conexión. Versión {version}.",
     mac: "Descargar para macOS",
     others: "También disponible para {windows} y {linux}",
+    source: "Código abierto, bajo licencia GPL v3. {github}",
+    sourceLink: "Ver el código en GitHub",
   },
   footer: {
     tagline: "Escrito sin conexión, con cariño.",

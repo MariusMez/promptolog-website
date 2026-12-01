@@ -222,6 +222,8 @@ export const ko: Dict = {
     sub: "계정 없이, 연결 없이. 버전 {version}.",
     mac: "macOS용 다운로드",
     others: "{windows}와 {linux}에서도 사용 가능",
+    source: "오픈 소스, GPL v3 라이선스. {github}",
+    sourceLink: "GitHub에서 코드 보기",
   },
   footer: {
     tagline: "오프라인에서, 정성껏 썼습니다.",

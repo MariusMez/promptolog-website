@@ -229,6 +229,8 @@ export const ja: Dict = {
     sub: "アカウント不要、接続不要。バージョン {version}。",
     mac: "macOS 版をダウンロード",
     others: "{windows} と {linux} にも対応",
+    source: "オープンソース（GPL v3 ライセンス）。{github}",
+    sourceLink: "GitHub でコードを見る",
   },
   footer: {
     tagline: "オフラインで、丁寧に書かれました。",

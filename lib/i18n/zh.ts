@@ -222,6 +222,8 @@ export const zh: Dict = {
     sub: "无需账号，无需联网。版本 {version}。",
     mac: "下载 macOS 版",
     others: "也支持 {windows} 和 {linux}",
+    source: "开源，采用 GPL v3 许可证。{github}",
+    sourceLink: "在 GitHub 上查看代码",
   },
   footer: {
     tagline: "离线写就，用心打磨。",

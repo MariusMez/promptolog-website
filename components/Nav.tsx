@@ -1,5 +1,5 @@
 import { Logo } from "./Logo";
-import { base } from "@/lib/site";
+import { base, site } from "@/lib/site";
 import { LOCALES, LOCALE_NAMES, type Dict, type Locale } from "@/lib/i18n";
 
 export function Nav({ t, lang }: { t: Dict; lang: Locale }) {
@@ -12,6 +12,7 @@ export function Nav({ t, lang }: { t: Dict; lang: Locale }) {
           <a href="#fonctionnalites">{t.nav.features}</a>
           <a href="#hors-ligne">{t.nav.offline}</a>
           <a href="#faq">{t.nav.faq}</a>
+          <a href={site.repo}>GitHub</a>
         </nav>
         <details className="lang">
           <summary aria-label={`${t.nav.language} : ${LOCALE_NAMES[lang]}`}>
