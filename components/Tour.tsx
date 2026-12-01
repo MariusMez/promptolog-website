@@ -2,15 +2,16 @@
 
 import { useState } from "react";
 import { Reveal } from "./Reveal";
+import { base } from "@/lib/site";
 import { rich } from "@/lib/rich";
 import type { Dict } from "@/lib/i18n";
 
 const SHOTS = [
-  { id: "dark", src: "/screens/editeur-sombre.webp" },
-  { id: "light", src: "/screens/editeur-clair.webp" },
-  { id: "activity", src: "/screens/activite.webp" },
-  { id: "import", src: "/screens/import-regroupement.webp" },
-  { id: "cyber", src: "/screens/theme-cyberpunk.webp" },
+  { id: "dark", src: `${base}/screens/editeur-sombre.webp` },
+  { id: "light", src: `${base}/screens/editeur-clair.webp` },
+  { id: "activity", src: `${base}/screens/activite.webp` },
+  { id: "import", src: `${base}/screens/import-regroupement.webp` },
+  { id: "cyber", src: `${base}/screens/theme-cyberpunk.webp` },
 ] as const;
 
 export function Tour({ t }: { t: Dict }) {

@@ -282,7 +282,7 @@ summary:focus-visible,
 .nav-links {
   display: flex;
   gap: 26px;
-  margin-left: auto;
+  margin-inline-start: auto;
   font-size: 0.93rem;
 }
 
@@ -301,7 +301,7 @@ summary:focus-visible,
     display: none;
   }
   .nav .btn-small {
-    margin-left: auto;
+    margin-inline-start: auto;
   }
 }
 
@@ -1148,13 +1148,13 @@ summary:focus-visible,
 
 .pains li {
   position: relative;
-  padding-left: 34px;
+  padding-inline-start: 34px;
   color: var(--muted);
 }
 
 .pains li::before {
   position: absolute;
-  left: 0;
+  inset-inline-start: 0;
   top: 0;
   content: "✕";
   flex: none;
@@ -1281,7 +1281,7 @@ summary:focus-visible,
 
 .step-kbd {
   position: absolute;
-  left: 24px;
+  inset-inline-start: 24px;
   bottom: 24px;
 }
 
@@ -1698,7 +1698,7 @@ summary:focus-visible,
 
 .viz-ollama ol {
   margin: 8px 0 12px;
-  padding-left: 20px;
+  padding-inline-start: 20px;
   color: var(--muted);
   display: grid;
   gap: 4px;
@@ -1736,6 +1736,9 @@ summary:focus-visible,
 @media (max-width: 980px) {
   .shot-tilt {
     transform: none;
+  }
+  .card-import {
+    grid-template-columns: 1fr;
   }
 }
 
@@ -2243,7 +2246,8 @@ summary:focus-visible,
 .faq summary {
   list-style: none;
   cursor: pointer;
-  padding: 22px 40px 22px 0;
+  padding-block: 22px;
+  padding-inline: 0 40px;
   font-weight: 700;
   font-size: 1.08rem;
   position: relative;
@@ -2256,7 +2260,7 @@ summary:focus-visible,
 .faq summary::after {
   content: "+";
   position: absolute;
-  right: 4px;
+  inset-inline-end: 4px;
   top: 50%;
   transform: translateY(-50%);
   font-size: 1.5rem;
@@ -2358,7 +2362,7 @@ summary:focus-visible,
 }
 
 .footer nav {
-  margin-left: auto;
+  margin-inline-start: auto;
   display: flex;
   gap: 20px;
   flex-wrap: wrap;
@@ -2383,11 +2387,11 @@ summary:focus-visible,
 /* ---------- language menu ---------- */
 .lang {
   position: relative;
-  margin-left: 4px;
+  margin-inline-start: 4px;
 }
 
 .nav-links + .lang {
-  margin-left: 0;
+  margin-inline-start: 0;
 }
 
 .lang summary {
@@ -2424,7 +2428,7 @@ summary:focus-visible,
 
 .lang ul {
   position: absolute;
-  right: 0;
+  inset-inline-end: 0;
   top: calc(100% + 8px);
   margin: 0;
   padding: 6px;
@@ -2472,9 +2476,125 @@ summary:focus-visible,
 
 @media (max-width: 760px) {
   .lang {
-    margin-left: auto;
+    margin-inline-start: auto;
   }
   .nav .btn-small {
-    margin-left: 0;
+    margin-inline-start: 0;
+  }
+}
+
+/* ---------- scripts other than Latin ---------- */
+:root {
+  --ui-fallback: "Hiragino Sans", "Hiragino Kaku Gothic ProN", "PingFang SC", "Microsoft YaHei", "Apple SD Gothic Neo",
+    "Malgun Gothic", "Noto Sans CJK JP", "Noto Sans", "Noto Sans Devanagari", "Noto Sans Arabic", "Segoe UI", sans-serif;
+}
+
+body {
+  font-family: var(--ui), var(--ui-fallback);
+}
+
+/* Instrument Serif only draws Latin: elsewhere the highlighted words keep the text face, in colour. */
+:lang(ja) :is(h1, h2) em,
+:lang(zh) :is(h1, h2) em,
+:lang(ko) :is(h1, h2) em,
+:lang(hi) :is(h1, h2) em,
+:lang(ar) :is(h1, h2) em,
+:lang(ru) :is(h1, h2) em {
+  font-family: inherit;
+  font-style: normal;
+  font-weight: 700;
+  letter-spacing: inherit;
+}
+
+:lang(ja) :is(h1, h2),
+:lang(zh) :is(h1, h2),
+:lang(ko) :is(h1, h2) {
+  letter-spacing: 0;
+  line-height: 1.25;
+  word-break: keep-all;
+  overflow-wrap: anywhere;
+}
+
+:lang(hi) :is(h1, h2),
+:lang(ar) :is(h1, h2) {
+  letter-spacing: 0;
+  line-height: 1.35;
+}
+
+:lang(ja) .hero h1,
+:lang(zh) .hero h1,
+:lang(ko) .hero h1 {
+  font-size: clamp(2.1rem, 5.4vw, 4.2rem);
+}
+
+:lang(ja) .step-n,
+:lang(zh) .step-n,
+:lang(ko) .step-n {
+  font-family: var(--serif);
+}
+
+/* Right to left: the mock-ups (the app window, the editor, the boarding pass, the file tree) stay left to right. */
+[dir="rtl"] .kicker,
+[dir="rtl"] .marquee p,
+[dir="rtl"] .tag-k {
+  letter-spacing: 0;
+}
+
+[dir="rtl"] .float-a {
+  left: auto;
+  right: -24px;
+}
+
+[dir="rtl"] .float-b {
+  right: auto;
+  left: 40px;
+}
+
+[dir="rtl"] .mess,
+[dir="rtl"] .pass {
+  rotate: -1.5deg;
+}
+
+/* With fifteen languages, the menu takes two columns. */
+.lang ul {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  min-width: 340px;
+  gap: 2px;
+}
+
+@media (max-width: 420px) {
+  .lang ul {
+    min-width: 0;
+    width: calc(100vw - 32px);
+    inset-inline-end: -70px;
+  }
+}
+
+/* Arabic in the app replica: the monospace font has no Arabic, and its fallback
+   breaks the joined letters apart, so the prompt text uses the UI font there. */
+html[dir="rtl"] .scratch-box,
+html[dir="rtl"] .editor-text {
+  font-family: var(--ui);
+}
+html[dir="rtl"] .editor-text {
+  font-size: 15px;
+}
+.app .editor-text,
+.app .row-title,
+.app .scratch-box {
+  text-align: start;
+}
+
+html[dir="rtl"] .shot-tilt {
+  transform: perspective(1400px) rotateY(8deg) rotateX(3deg);
+}
+html[dir="rtl"] .card-import:hover .shot-tilt {
+  transform: perspective(1400px) rotateY(2deg) rotateX(1deg);
+}
+@media (max-width: 980px) {
+  html[dir="rtl"] .shot-tilt,
+  html[dir="rtl"] .card-import:hover .shot-tilt {
+    transform: none;
   }
 }

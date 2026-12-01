@@ -6,7 +6,7 @@ export function Marquee({ t }: { t: Dict }) {
   return (
     <div className="marquee" aria-label={t.marquee.aria}>
       <p>{t.marquee.label}</p>
-      <div className="marquee-track" aria-hidden="true">
+      <div dir="ltr" className="marquee-track" aria-hidden="true">
         {[0, 1].map((k) => (
           <div className="marquee-row" key={k}>
             {TOOLS.map((x) => (

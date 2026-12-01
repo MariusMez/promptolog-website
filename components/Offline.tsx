@@ -20,7 +20,7 @@ export function Offline({ t }: { t: Dict }) {
           </ul>
         </Reveal>
         <Reveal className="pass-wrap" delay={120}>
-          <div className="pass" role="img" aria-label={pass.aria}>
+          <div dir="ltr" className="pass" role="img" aria-label={pass.aria}>
             <div className="pass-main">
               <div className="pass-top">
                 <span className="pass-brand">Promptolog Air</span>
@@ -81,7 +81,7 @@ export function Offline({ t }: { t: Dict }) {
           </div>
         </Reveal>
         <Reveal className="tree" delay={120}>
-          <div className="tree-bar" aria-hidden="true">
+          <div dir="ltr" className="tree-bar" aria-hidden="true">
             <span className="dots">
               <i />
               <i />
@@ -89,7 +89,7 @@ export function Offline({ t }: { t: Dict }) {
             </span>
             <span>~/Promptolog</span>
           </div>
-          <pre aria-label={f.treeAria}>
+          <pre dir="ltr" aria-label={f.treeAria}>
             <span className="d">~/Promptolog/</span>
             {"\n"}├── <span className="d">Inbox/</span>
             {"\n"}├── <span className="d">{f.tree.project1}/</span>

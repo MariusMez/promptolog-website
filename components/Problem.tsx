@@ -18,6 +18,7 @@ export function Problem({ t }: { t: Dict }) {
           </ul>
         </Reveal>
         <Reveal className="mess" delay={120}>
+          <div dir="ltr">
           <div className="mess-tabs" aria-hidden="true">
             {p.tabs.map((tab, i) => (
               <span key={tab} className={i === 2 ? "on" : ""}>
@@ -30,6 +31,7 @@ export function Problem({ t }: { t: Dict }) {
             {p.mess}
           </pre>
           <div className="mess-stamp">{p.stamp}</div>
+          </div>
         </Reveal>
       </div>
     </section>

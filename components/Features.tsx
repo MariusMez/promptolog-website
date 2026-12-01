@@ -1,5 +1,6 @@
 import { Reveal } from "./Reveal";
 import { rich } from "@/lib/rich";
+import { base } from "@/lib/site";
 import type { Dict } from "@/lib/i18n";
 
 const TAG_COLORS = ["var(--t-red)", "var(--t-yellow)", "var(--t-blue)", "var(--t-green)", "var(--t-pink)", "var(--t-teal)", "var(--t-purple)", "var(--t-orange)"];
@@ -23,7 +24,7 @@ export function Features({ t }: { t: Dict }) {
               <p>{rich(f.capture.text)}</p>
             </div>
             <div className="viz-capture" aria-hidden="true">
-              <div className="keys">
+              <div dir="ltr" className="keys">
                 <span>Ctrl</span>
                 <span>Alt</span>
                 <span className="k-main">N</span>
@@ -124,7 +125,7 @@ export function Features({ t }: { t: Dict }) {
             <span className="tag-k">{f.sources.k}</span>
             <h3>{f.sources.title}</h3>
             <p>{f.sources.text}</p>
-            <div className="viz-sources" aria-hidden="true">
+            <div dir="ltr" className="viz-sources" aria-hidden="true">
               {[
                 ["Claude Code", "~/.claude/history.jsonl", true],
                 ["Codex", "~/.codex/sessions", true],
@@ -147,7 +148,7 @@ export function Features({ t }: { t: Dict }) {
               <p className="note">{f.import.note}</p>
             </div>
             <figure className="shot shot-tilt">
-              <img src="/screens/import-regroupement.webp" alt={f.import.alt} loading="lazy" width={1280} height={800} />
+              <img src={`${base}/screens/import-regroupement.webp`} alt={f.import.alt} loading="lazy" width={1280} height={800} />
             </figure>
           </Reveal>
 
@@ -174,7 +175,7 @@ function Heatmap() {
     return v > 0.95 ? 4 : v > 0.8 ? 3 : v > 0.62 ? 2 : v > 0.45 ? 1 : 0;
   });
   return (
-    <div className="heat" aria-hidden="true">
+    <div dir="ltr" className="heat" aria-hidden="true">
       {cells.map((v, i) => (
         <span key={i} className={`h${v}`} />
       ))}

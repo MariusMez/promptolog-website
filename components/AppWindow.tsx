@@ -69,7 +69,7 @@ export function AppWindow({ demo: t }: { demo: Dict["demo"] }) {
   const words = typed.trim() ? typed.trim().split(/\s+/).length : 0;
 
   return (
-    <div className={`app ${phase === "next" ? "app-swap" : ""}`} role="img" aria-label={t.label}>
+    <div dir="ltr" className={`app ${phase === "next" ? "app-swap" : ""}`} role="img" aria-label={t.label}>
       <div className="app-bar">
         <span className="dots" aria-hidden="true">
           <i />
@@ -137,7 +137,7 @@ export function AppWindow({ demo: t }: { demo: Dict["demo"] }) {
             <div className="scratch-label">
               Scratchpad <span>⌘J</span>
             </div>
-            <div className="scratch-box">{t.scratch}</div>
+            <div className="scratch-box" dir="auto">{t.scratch}</div>
           </div>
         </section>
 
@@ -162,7 +162,7 @@ export function AppWindow({ demo: t }: { demo: Dict["demo"] }) {
               </span>
             ))}
           </div>
-          <div className="editor-text">
+          <div className="editor-text" dir="auto">
             {title}
             {nl === -1 && <span className="caret" />}
             {rest}
@@ -206,7 +206,7 @@ function Row({
         {kind === "reusable" ? "↻" : kind === "used" ? "✓" : ""}
       </span>
       <span className="row-main">
-        <span className="row-title">{title}</span>
+        <span className="row-title" dir="auto">{title}</span>
         <span className="row-meta">
           <b>{project}</b> {meta}
           {tag && (

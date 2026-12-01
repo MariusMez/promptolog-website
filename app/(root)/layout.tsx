@@ -1,12 +1,12 @@
 import type { Metadata } from "next";
-import { site } from "@/lib/site";
+import { site, base } from "@/lib/site";
 import { LOCALES } from "@/lib/i18n";
 
 export const metadata: Metadata = {
   metadataBase: new URL(site.url),
   title: "Promptolog",
   alternates: {
-    languages: Object.fromEntries(LOCALES.map((l) => [l, `/${l}/`])),
+    languages: Object.fromEntries(LOCALES.map((l) => [l, `${base}/${l}/`])),
   },
 };
 

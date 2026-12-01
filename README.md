@@ -1,6 +1,8 @@
 # Promptolog · site vitrine
 
-Site marketing de [Promptolog](https://github.com/MariusMez/promptolog), en six langues : français, anglais, espagnol, allemand, italien et portugais. Next.js 16 en export statique (`output: "export"`) : le build produit un dossier `out/` de fichiers HTML, CSS et JS à déposer sur n'importe quel hébergement statique (GitHub Pages, Netlify, Cloudflare Pages, un simple serveur).
+Site marketing de [Promptolog](https://github.com/MariusMez/promptolog), en quinze langues. Next.js 16 en export statique (`output: "export"`) : le build produit un dossier `out/` de fichiers HTML, CSS et JS.
+
+En ligne sur GitHub Pages : https://mariusmez.github.io/promptolog-website/
 
 ## Commandes
 
@@ -11,19 +13,35 @@ npm run build    # génère le site statique dans out/
 npm run lint     # vérification TypeScript
 ```
 
-## À régler avant la mise en ligne
+## Publication
+
+Chaque push sur `main` construit le site et le publie sur GitHub Pages (`.github/workflows/deploy.yml`, source « GitHub Actions » dans les réglages Pages du dépôt). Le site y est servi sous le sous-chemin `/promptolog-website`, donné au build par la variable `NEXT_PUBLIC_BASE_PATH` : tous les liens internes et les images passent par `base` de `lib/site.ts`. Sans la variable (en local, ou sur un nom de domaine à soi), le site est servi à la racine.
+
+Pour essayer le build de Pages en local :
+
+```sh
+NEXT_PUBLIC_BASE_PATH=/promptolog-website npm run build
+mkdir -p /tmp/pages && ln -sfn "$PWD/out" /tmp/pages/promptolog-website
+cd /tmp/pages && python3 -m http.server 4321   # http://localhost:4321/promptolog-website/
+```
+
+Avec un nom de domaine : retirer `NEXT_PUBLIC_BASE_PATH` du workflow, ajouter un fichier `public/CNAME`, et changer `url` dans `lib/site.ts`.
+
+## À régler
 
 Tout est dans `lib/site.ts` :
 
 - `downloads.mac`, `downloads.windows`, `downloads.linux` : les liens de téléchargement (pour l'instant ils pointent vers la section `#telecharger` de la page) ;
-- `url` : l'adresse du site, utilisée pour les métadonnées Open Graph (`https://promptolog.app` est un exemple) ;
+- `url` : l'adresse publique du site sans le sous-chemin, utilisée pour les métadonnées Open Graph et `hreflang` ;
 - `version` : le numéro affiché dans le hero et dans l'appel final.
 
 ## Langues
 
-Chaque langue a sa page : `/fr/`, `/en/`, `/es/`, `/de/`, `/it/`, `/pt/`, avec un sélecteur dans la barre du haut et des liens `hreflang` entre elles. La racine `/` envoie le visiteur vers la langue de son navigateur, l'anglais si elle n'est pas proposée, le français si JavaScript est désactivé.
+Chaque langue a sa page : `/fr/`, `/en/`, `/es/`, `/de/`, `/it/`, `/pt/`, `/nl/`, `/pl/`, `/tr/`, `/ru/`, `/ar/`, `/hi/`, `/zh/` (chinois simplifié), `/ja/`, `/ko/`, avec un sélecteur dans la barre du haut et des liens `hreflang` entre elles. La racine `/` envoie le visiteur vers la langue de son navigateur, l'anglais si elle n'est pas proposée, le français si JavaScript est désactivé.
 
-Les textes sont dans `lib/i18n/` : `fr.ts` fait référence et définit le type `Dict`, les autres fichiers doivent avoir exactement la même forme (TypeScript le vérifie au build). Les chaînes peuvent contenir les balises `<em>`, `<b>`, `<kbd>`, `<mark>`, `<code>` et `<u>`, rendues par `lib/rich.tsx`. Pour ajouter une langue : copier `en.ts`, traduire, puis l'ajouter à `LOCALES`, `LOCALE_NAMES` et `DICTS` dans `lib/i18n/index.ts`.
+Les textes sont dans `lib/i18n/` : `fr.ts` fait référence et définit le type `Dict`, les autres fichiers doivent avoir exactement la même forme (TypeScript le vérifie au build). Les chaînes peuvent contenir les balises `<em>`, `<b>`, `<kbd>`, `<mark>`, `<code>` et `<u>`, rendues par `lib/rich.tsx`. Pour ajouter une langue : copier `en.ts`, traduire, puis l'ajouter à `LOCALES`, `LOCALE_NAMES` et `DICTS` dans `lib/i18n/index.ts` (et à `HTML_LANG` si son code `lang` diffère, à `RTL` si elle s'écrit de droite à gauche).
+
+L'arabe est mis en page de droite à gauche : le CSS utilise des propriétés logiques (`margin-inline-start`…), et les éléments qui doivent rester de gauche à droite (la réplique de l'app, le défilé des noms d'IA, la carte d'embarquement, l'arborescence) portent `dir="ltr"`. Instrument Serif ne dessine que l'alphabet latin : pour le japonais, le chinois, le coréen, le russe, l'hindi et l'arabe, les mots mis en avant gardent la police du titre. Les traductions autres que le français et l'anglais n'ont pas été relues par des locuteurs natifs.
 
 ## Organisation
 

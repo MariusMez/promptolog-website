@@ -4,8 +4,8 @@ import "@fontsource-variable/atkinson-hyperlegible-mono";
 import "@fontsource/instrument-serif/400.css";
 import "@fontsource/instrument-serif/400-italic.css";
 import "../globals.css";
-import { site } from "@/lib/site";
-import { LOCALES, getDict, isLocale, DEFAULT_LOCALE } from "@/lib/i18n";
+import { site, base } from "@/lib/site";
+import { LOCALES, getDict, isLocale, DEFAULT_LOCALE, HTML_LANG, RTL } from "@/lib/i18n";
 import { notFound } from "next/navigation";
 
 export const dynamicParams = false;
@@ -22,15 +22,15 @@ export async function generateMetadata({ params }: { params: Promise<{ lang: str
     title: t.meta.title,
     description: t.meta.description,
     alternates: {
-      canonical: `/${lang}/`,
-      languages: Object.fromEntries([...LOCALES.map((l) => [l, `/${l}/`]), ["x-default", "/"]]),
+      canonical: `${base}/${lang}/`,
+      languages: Object.fromEntries([...LOCALES.map((l) => [HTML_LANG[l] ?? l, `${base}/${l}/`]), ["x-default", `${base}/`]]),
     },
     openGraph: {
       title: t.meta.title,
       description: t.meta.description,
       type: "website",
       locale: t.meta.ogLocale,
-      url: `/${lang}/`,
+      url: `${base}/${lang}/`,
     },
   };
 }
@@ -49,7 +49,7 @@ export default async function LangLayout({
   const { lang } = await params;
   if (!isLocale(lang)) notFound();
   return (
-    <html lang={lang} suppressHydrationWarning>
+    <html lang={HTML_LANG[lang] ?? lang} dir={RTL.includes(lang) ? "rtl" : "ltr"} suppressHydrationWarning>
       <head>
         <script dangerouslySetInnerHTML={{ __html: "document.documentElement.classList.add('js')" }} />
       </head>
