@@ -210,6 +210,8 @@ export const tr: Dict = {
       ["Birden fazla bilgisayar arasında nasıl senkronize ederim?", "Prompt klasörünü iCloud Drive ya da Dropbox'a koy veya bir Git deposuna dönüştür. Promptolog, penceresi her odak kazandığında klasörü yeniden okur."],
       ["Ollama zorunlu mu?", "Hayır. Anahtar kelimelere dayanan içe aktarma sırasındaki otomatik gruplama dahil her şey onsuz çalışır. Ollama yalnızca öneri ekler: bir modelle gruplama, bir promptta eksik olanları listeleme, yeni bir yazım önerme."],
       ["Promptolog hangi sistemlerde çalışır?", "macOS, Windows ve Linux. Uygulama Tauri ile yapıldı: hafif ve hızlı açılır."],
+      ["Promptolog ücretsiz mi?", "Evet. Promptolog ücretsiz ve açık kaynaklıdır, GPL v3 lisansı altındadır. Kodu GitHub'da herkese açıktır: herkes okuyabilir, inceleyebilir ve katkıda bulunabilir."],
+      ["Sistemim ilk açılışta neden uyarı gösteriyor?", "Yükleyiciler henüz Apple'ın veya Microsoft'un ücretli sertifikasıyla imzalanmadı. macOS'te Sistem Ayarları, Gizlilik ve Güvenlik bölümünü açın ve “Yine de Aç”a tıklayın. Windows'ta “Ek bilgi”ye, ardından “Yine de çalıştır”a tıklayın. Bu yalnızca bir kez sorulur."],
       ["Arayüz Türkçe mi?", "Arayüz şimdilik İngilizce. Promptlarını istediğin dilde yazabilirsin; arama her dilde çalışır, tekrar tespiti ise İngilizce ve Fransızca için ayarlanmıştır."],
       ["Yanlışlıkla bir promptu silersem?", "_trash/ klasörüne gider ve geri alma önerilir. Uygulama içinde metin olan bir promptu asla yok etmez."],
       ["Peki Markdown?", "Promptolog düz metinle çalışır, çünkü yapay zekâya yapıştırılan düz metindir. Bir proje klasörüne bırakılan .md dosyaları yine de prompt olarak görünür."],
@@ -220,6 +222,8 @@ export const tr: Dict = {
     sub: "Hesap yok, bağlantı yok. Sürüm {version}.",
     mac: "macOS için indir",
     others: "{windows} ve {linux} için de mevcut",
+    source: "Açık kaynak, GPL v3 lisansıyla. {github}",
+    sourceLink: "Kodu GitHub'da görün",
   },
   footer: {
     tagline: "Çevrimdışı ve özenle yazıldı.",

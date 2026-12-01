@@ -210,6 +210,8 @@ export const pl: Dict = {
       ["Jak synchronizować kilka komputerów?", "Umieść folder z promptami w iCloud Drive lub Dropbox albo zrób z niego repozytorium Git. Promptolog odczytuje folder ponownie za każdym razem, gdy okno odzyskuje fokus."],
       ["Czy Ollama jest wymagana?", "Nie. Wszystko działa bez niej, łącznie z automatycznym grupowaniem przy imporcie, opartym na słowach kluczowych. Ollama dodaje tylko sugestie: grupowanie modelem, listę braków w prompcie, propozycję nowej wersji."],
       ["Na jakich systemach działa Promptolog?", "macOS, Windows i Linux. Aplikacja jest zbudowana w Tauri: jest lekka i szybko się uruchamia."],
+      ["Czy Promptolog jest darmowy?", "Tak. Promptolog jest darmowy i otwartoźródłowy, na licencji GPL v3. Jego kod jest publiczny na GitHubie: każdy może go przeczytać, sprawdzić i współtworzyć."],
+      ["Dlaczego system wyświetla ostrzeżenie przy pierwszym uruchomieniu?", "Instalatory nie są jeszcze podpisane płatnym certyfikatem Apple ani Microsoftu. W macOS otwórz Ustawienia systemowe, Prywatność i ochrona, a potem kliknij „Otwórz mimo to”. W Windows kliknij „Więcej informacji”, a potem „Uruchom mimo to”. Pytanie pojawia się tylko raz."],
       ["Czy interfejs jest po polsku?", "Na razie interfejs jest po angielsku. Prompty możesz pisać w dowolnym języku, wyszukiwanie działa w każdym języku, a wykrywanie duplikatów jest dostrojone do angielskiego i francuskiego."],
       ["A jeśli przez pomyłkę usunę prompt?", "Trafi do folderu _trash/, a aplikacja zaproponuje cofnięcie. Nigdy nie kasuje promptu, który zawiera tekst."],
       ["A Markdown?", "Promptolog pracuje na zwykłym tekście, bo to właśnie wkleja się do AI. Pliki .md wrzucone do folderu projektu i tak pojawią się jako prompty."],
@@ -220,6 +222,8 @@ export const pl: Dict = {
     sub: "Bez konta, bez połączenia. Wersja {version}.",
     mac: "Pobierz na macOS",
     others: "Dostępny także na {windows} i {linux}",
+    source: "Otwarte źródło, na licencji GPL v3. {github}",
+    sourceLink: "Zobacz kod na GitHubie",
   },
   footer: {
     tagline: "Napisane offline, z dbałością.",

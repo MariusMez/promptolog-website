@@ -210,6 +210,8 @@ export const nl: Dict = {
       ["Hoe synchroniseer ik tussen meerdere computers?", "Zet de map met prompts in iCloud Drive of Dropbox, of maak er een Git-repository van. Promptolog leest de map opnieuw in telkens als het venster de focus terugkrijgt."],
       ["Is Ollama verplicht?", "Nee. Alles werkt zonder, ook het automatisch groeperen bij importeren, dat op trefwoorden is gebaseerd. Ollama voegt alleen suggesties toe: groeperen met een model, opsommen wat een prompt mist, een herschrijving voorstellen."],
       ["Op welke systemen draait Promptolog?", "macOS, Windows en Linux. De app is gebouwd met Tauri: licht en snel opgestart."],
+      ["Is Promptolog gratis?", "Ja. Promptolog is gratis en open source, onder de GPL v3-licentie. De code staat openbaar op GitHub: iedereen kan die lezen, controleren en eraan bijdragen."],
+      ["Waarom toont mijn systeem een waarschuwing bij de eerste start?", "De installatiebestanden zijn nog niet ondertekend met een betaald certificaat van Apple of Microsoft. Open op macOS Systeeminstellingen, Privacy en beveiliging, en klik op ‘Open toch’. Klik op Windows op ‘Meer informatie’ en daarna op ‘Toch uitvoeren’. Dit wordt maar één keer gevraagd."],
       ["Is de interface in het Nederlands?", "Voorlopig is de interface in het Engels. Je prompts kun je in elke taal schrijven, zoeken werkt in elke taal, en het opsporen van dubbele prompts is afgestemd op Engels en Frans."],
       ["Wat als ik per ongeluk een prompt verwijder?", "Die komt in de map _trash/ terecht en je krijgt Ongedaan maken aangeboden. De app wist nooit een prompt waar tekst in staat."],
       ["En Markdown?", "Promptolog werkt met platte tekst, want dat plak je in een AI. .md-bestanden in een projectmap verschijnen gewoon ook als prompts."],
@@ -220,6 +222,8 @@ export const nl: Dict = {
     sub: "Geen account, geen verbinding. Versie {version}.",
     mac: "Downloaden voor macOS",
     others: "Ook beschikbaar voor {windows} en {linux}",
+    source: "Open source, onder de GPL v3-licentie. {github}",
+    sourceLink: "Bekijk de code op GitHub",
   },
   footer: {
     tagline: "Offline geschreven, met zorg.",

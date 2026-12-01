@@ -221,6 +221,8 @@ export const en: Dict = {
       ["How do I sync between several computers?", "Put the prompts folder in iCloud Drive or Dropbox, or make it a Git repository. Promptolog reads the folder again each time its window gets the focus back."],
       ["Is Ollama required?", "No. Everything works without it, including the automatic grouping on import, which is based on keywords. Ollama only adds suggestions: grouping with a model, listing what a prompt is missing, suggesting a rewrite."],
       ["Which systems does Promptolog run on?", "macOS, Windows and Linux. The app is built with Tauri: it is light and starts fast."],
+      ["Is Promptolog free?", "Yes. Promptolog is free and open source, under the GPL v3 licence. Its code is public on GitHub: anyone can read it, check it and contribute."],
+      ["Why does my system show a warning at the first launch?", "The installers are not signed with a paid Apple or Microsoft certificate yet. On macOS, open System Settings, Privacy & Security, then click \"Open Anyway\". On Windows, click \"More info\", then \"Run anyway\". This is asked only once."],
       ["What language is the interface in?", "English. Your prompts can be written in any language, and search and duplicate detection understand both English and French."],
       ["What if I delete a prompt by mistake?", "It goes to the _trash/ folder and an Undo is offered. The app never erases a prompt that has text in it."],
       ["What about Markdown?", "Promptolog works in plain text, which is what you paste into an AI. .md files dropped into a project folder still show up as prompts."],
@@ -231,6 +233,8 @@ export const en: Dict = {
     sub: "No account, no connection. Version {version}.",
     mac: "Download for macOS",
     others: "Also available for {windows} and {linux}",
+    source: "Open source, under the GPL v3 licence. {github}",
+    sourceLink: "See the code on GitHub",
   },
   footer: {
     tagline: "Written offline, with care.",

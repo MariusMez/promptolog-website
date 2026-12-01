@@ -210,6 +210,8 @@ export const zh: Dict = {
       ["如何在多台电脑之间同步？", "把提示词文件夹放进 iCloud Drive 或 Dropbox，或者把它做成 Git 仓库。每当窗口重新获得焦点，Promptolog 都会重新读取该文件夹。"],
       ["必须安装 Ollama 吗？", "不必。没有它一切照常运行，包括导入时基于关键词的自动分组。Ollama 只是提供额外建议：用模型分组、列出提示词缺少的信息、给出改写。"],
       ["Promptolog 支持哪些系统？", "macOS、Windows 和 Linux。应用基于 Tauri 构建，轻巧且启动迅速。"],
+      ["Promptolog 是免费的吗？", "是的。Promptolog 免费且开源，采用 GPL v3 许可证。代码在 GitHub 上公开：任何人都可以阅读、检查并参与贡献。"],
+      ["为什么首次启动时系统会显示警告？", "安装包尚未使用 Apple 或 Microsoft 的付费证书签名。在 macOS 上，打开“系统设置”中的“隐私与安全性”，然后点击“仍要打开”。在 Windows 上，点击“更多信息”，再点击“仍要运行”。只会询问一次。"],
       ["界面有中文吗？", "目前界面为英文。你的提示词可以用任何语言书写，搜索适用于所有语言；重复检测针对英语和法语做了优化。"],
       ["误删了提示词怎么办？", "它会进入 _trash/ 文件夹，并提供撤销。应用绝不会抹掉含有文字的提示词。"],
       ["支持 Markdown 吗？", "Promptolog 使用纯文本，因为粘贴给 AI 的就是纯文本。放进项目文件夹的 .md 文件同样会显示为提示词。"],
@@ -220,6 +222,8 @@ export const zh: Dict = {
     sub: "无需账号，无需联网。版本 {version}。",
     mac: "下载 macOS 版",
     others: "也支持 {windows} 和 {linux}",
+    source: "开源，采用 GPL v3 许可证。{github}",
+    sourceLink: "在 GitHub 上查看代码",
   },
   footer: {
     tagline: "离线写就，用心打磨。",

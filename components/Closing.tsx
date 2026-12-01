@@ -51,6 +51,7 @@ export function Download({ t }: { t: Dict }) {
   const d = t.download;
   const [before, after = ""] = d.others.split("{windows}");
   const [middle, end = ""] = after.split("{linux}");
+  const [sourceBefore, sourceAfter = ""] = d.source.split("{github}");
   return (
     <section className="download" id="telecharger">
       <div className="download-glow" aria-hidden="true" />
@@ -69,6 +70,11 @@ export function Download({ t }: { t: Dict }) {
           {middle}
           <a href={site.downloads.linux}>Linux</a>
           {end}
+        </p>
+        <p className="platforms source">
+          {sourceBefore}
+          <a href={site.repo}>{d.sourceLink}</a>
+          {sourceAfter}
         </p>
       </Reveal>
     </section>
@@ -90,6 +96,7 @@ export function Footer({ t }: { t: Dict }) {
           <a href="#hors-ligne">{t.nav.offline}</a>
           <a href="#faq">{t.nav.faq}</a>
           <a href="#telecharger">{t.nav.download}</a>
+          <a href={site.repo}>GitHub</a>
         </nav>
       </div>
     </footer>

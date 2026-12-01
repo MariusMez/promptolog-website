@@ -221,6 +221,8 @@ export const de: Dict = {
       ["Wie synchronisiere ich zwischen mehreren Rechnern?", "Leg den Prompt-Ordner in iCloud Drive oder Dropbox, oder mach ein Git-Repository daraus. Promptolog liest den Ordner jedes Mal neu ein, wenn sein Fenster wieder den Fokus bekommt."],
       ["Ist Ollama Pflicht?", "Nein. Alles funktioniert ohne, auch die automatische Gruppierung beim Import, die auf Schlüsselwörtern beruht. Ollama ergänzt nur Vorschläge: mit einem Modell gruppieren, auflisten, was einem Prompt fehlt, eine Neufassung vorschlagen."],
       ["Auf welchen Systemen läuft Promptolog?", "macOS, Windows und Linux. Die App ist mit Tauri gebaut: Sie ist schlank und startet schnell."],
+      ["Ist Promptolog kostenlos?", "Ja. Promptolog ist kostenlos und Open Source, unter der Lizenz GPL v3. Der Code ist öffentlich auf GitHub: Jeder kann ihn lesen, prüfen und mitarbeiten."],
+      ["Warum zeigt mein System beim ersten Start eine Warnung?", "Die Installationsprogramme sind noch nicht mit einem kostenpflichtigen Zertifikat von Apple oder Microsoft signiert. Unter macOS öffnen Sie Systemeinstellungen, Datenschutz & Sicherheit und klicken auf „Dennoch öffnen“. Unter Windows klicken Sie auf „Weitere Informationen“ und dann auf „Trotzdem ausführen“. Das wird nur einmal gefragt."],
       ["Gibt es die Oberfläche auf Deutsch?", "Die Oberfläche ist vorerst auf Englisch. Deine Prompts kannst du in jeder Sprache schreiben; die Suche funktioniert in jeder Sprache, die Erkennung von Doppelten ist auf Englisch und Französisch abgestimmt."],
       ["Was, wenn ich einen Prompt aus Versehen lösche?", "Er landet im Ordner _trash/, und Rückgängig wird angeboten. Die App löscht nie einen Prompt, der Text enthält."],
       ["Und Markdown?", "Promptolog arbeitet mit reinem Text, denn den fügt man in eine KI ein. .md-Dateien in einem Projektordner erscheinen trotzdem als Prompts."],
@@ -231,6 +233,8 @@ export const de: Dict = {
     sub: "Ohne Konto, ohne Verbindung. Version {version}.",
     mac: "Für macOS herunterladen",
     others: "Auch für {windows} und {linux} erhältlich",
+    source: "Open Source, unter der Lizenz GPL v3. {github}",
+    sourceLink: "Code auf GitHub ansehen",
   },
   footer: {
     tagline: "Offline geschrieben, mit Sorgfalt.",

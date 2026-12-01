@@ -2340,6 +2340,10 @@ summary:focus-visible,
   text-underline-offset: 3px;
 }
 
+.platforms.source {
+  margin-top: 8px;
+}
+
 /* ---------- footer ---------- */
 .footer {
   padding: 34px 0 44px;
