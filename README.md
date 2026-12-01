@@ -2,7 +2,7 @@
 
 Site marketing de [Promptolog](https://github.com/MariusMez/promptolog), en quinze langues. Next.js 16 en export statique (`output: "export"`) : le build produit un dossier `out/` de fichiers HTML, CSS et JS.
 
-En ligne sur GitHub Pages : https://mariusmez.github.io/promptolog-website/
+En ligne sur https://promptolog.app (GitHub Pages, domaine acheté chez Gandi).
 
 ## Commandes
 
@@ -15,9 +15,9 @@ npm run lint     # vérification TypeScript
 
 ## Publication
 
-Chaque push sur `main` construit le site et le publie sur GitHub Pages (`.github/workflows/deploy.yml`, source « GitHub Actions » dans les réglages Pages du dépôt). Le site y est servi sous le sous-chemin `/promptolog-website`, donné au build par la variable `NEXT_PUBLIC_BASE_PATH` : tous les liens internes et les images passent par `base` de `lib/site.ts`. Sans la variable (en local, ou sur un nom de domaine à soi), le site est servi à la racine.
+Chaque push sur `main` construit le site et le publie sur GitHub Pages (`.github/workflows/deploy.yml`, source « GitHub Actions » dans les réglages Pages du dépôt). Le domaine `promptolog.app` est réglé dans Settings > Pages du dépôt (avec « Enforce HTTPS ») ; `public/CNAME` le rappelle. Le site est servi à la racine du domaine.
 
-Pour essayer le build de Pages en local :
+Sans domaine à soi, GitHub Pages sert le site sous le sous-chemin `/promptolog-website` : il faut alors donner `NEXT_PUBLIC_BASE_PATH=/promptolog-website` au build dans le workflow, et remettre `https://mariusmez.github.io` dans `url` de `lib/site.ts`. Tous les liens internes et les images passent par `base` de `lib/site.ts`. Pour essayer ce build en local :
 
 ```sh
 NEXT_PUBLIC_BASE_PATH=/promptolog-website npm run build
@@ -25,7 +25,6 @@ mkdir -p /tmp/pages && ln -sfn "$PWD/out" /tmp/pages/promptolog-website
 cd /tmp/pages && python3 -m http.server 4321   # http://localhost:4321/promptolog-website/
 ```
 
-Avec un nom de domaine : retirer `NEXT_PUBLIC_BASE_PATH` du workflow, ajouter un fichier `public/CNAME`, et changer `url` dans `lib/site.ts`.
 
 ## À régler
 

@@ -25,9 +25,9 @@ jobs:
           node-version: 22
           cache: npm
       - run: npm ci
+      # Served at the root of promptolog.app. Without a custom domain, add
+      # env: NEXT_PUBLIC_BASE_PATH: /promptolog-website to this step.
       - run: npm run build
-        env:
-          NEXT_PUBLIC_BASE_PATH: /promptolog-website
       - uses: actions/upload-pages-artifact@v3
         with:
           path: out
