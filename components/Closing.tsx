@@ -90,6 +90,7 @@ export function Footer({ t }: { t: Dict }) {
           <a href="#hors-ligne">{t.nav.offline}</a>
           <a href="#faq">{t.nav.faq}</a>
           <a href="#telecharger">{t.nav.download}</a>
+          <a href={site.repo}>GitHub</a>
         </nav>
       </div>
     </footer>

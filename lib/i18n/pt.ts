@@ -221,6 +221,8 @@ export const pt: Dict = {
       ["Como sincronizo entre vários computadores?", "Coloque a pasta dos prompts no iCloud Drive ou no Dropbox, ou transforme-a num repositório Git. O Promptolog volta a ler a pasta sempre que a janela recupera o foco."],
       ["O Ollama é obrigatório?", "Não. Tudo funciona sem ele, incluindo o agrupamento automático na importação, que se baseia em palavras-chave. O Ollama só acrescenta sugestões: agrupar com um modelo, listar o que falta a um prompt, propor uma reescrita."],
       ["Em que sistemas funciona o Promptolog?", "macOS, Windows e Linux. A app é construída com Tauri: é leve e arranca depressa."],
+      ["O Promptolog é gratuito?", "Sim. O Promptolog é gratuito e de código aberto, sob a licença GPL v3. O código é público no GitHub: qualquer pessoa pode lê-lo, verificá-lo e contribuir."],
+      ["Porque é que o meu sistema mostra um aviso no primeiro arranque?", "Os instaladores ainda não estão assinados com um certificado pago da Apple ou da Microsoft. No macOS, abra Definições do Sistema, Privacidade e segurança, e clique em «Abrir mesmo assim». No Windows, clique em «Mais informações» e depois em «Executar mesmo assim». Só é pedido uma vez."],
       ["A interface está em português?", "Por agora a interface está em inglês. Os seus prompts podem ser escritos na língua que quiser; a pesquisa funciona em qualquer língua, e a deteção de duplicados está afinada para inglês e francês."],
       ["E se eliminar um prompt por engano?", "Vai para a pasta _trash/ e é proposto anular. A app nunca apaga um prompt que contenha texto."],
       ["E o Markdown?", "O Promptolog trabalha em texto simples, que é o que se cola numa IA. Os ficheiros .md colocados numa pasta de projeto aparecem na mesma como prompts."],
