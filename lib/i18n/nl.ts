@@ -17,7 +17,7 @@ export const nl: Dict = {
     home: "Promptolog, terug naar boven",
   },
   hero: {
-    eyebrow: "Desktopapp · 100% offline · versie {version}",
+    eyebrow: "Desktopapp · 100% offline · <release>versie {version}</release>",
     title: "Je beste prompts verdienen meer dan een tabblad <em>zonder titel</em>.",
     lede: "In Promptolog schrijf je je prompts vooraf, orden je ze per project en vind je ze in een seconde terug. Op kantoor, in de trein of op 10.000 meter hoogte zonder wifi.",
     ctaMac: "Downloaden voor macOS",
@@ -219,7 +219,7 @@ export const nl: Dict = {
   },
   download: {
     title: "Je volgende prompt begint <em>hier</em>.",
-    sub: "Geen account, geen verbinding. Versie {version}.",
+    sub: "Geen account, geen verbinding. <release>Versie {version}</release>.",
     mac: "Downloaden voor macOS",
     others: "Ook beschikbaar voor {windows} en {linux}",
     source: "Open source, onder de GPL v3-licentie. {github}",

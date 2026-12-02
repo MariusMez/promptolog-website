@@ -17,7 +17,7 @@ export const it: Dict = {
     home: "Promptolog, torna su",
   },
   hero: {
-    eyebrow: "App desktop · 100% offline · versione {version}",
+    eyebrow: "App desktop · 100% offline · <release>versione {version}</release>",
     title: "I tuoi prompt migliori meritano più di una scheda <em>senza titolo</em>.",
     lede: "Promptolog è il posto dove scrivi i tuoi prompt in anticipo, li ordini per progetto e li ritrovi in un secondo. In ufficio, in treno o a 10.000 metri senza Wi-Fi.",
     ctaMac: "Scarica per macOS",
@@ -230,7 +230,7 @@ export const it: Dict = {
   },
   download: {
     title: "Il tuo prossimo prompt inizia <em>qui</em>.",
-    sub: "Senza account, senza connessione. Versione {version}.",
+    sub: "Senza account, senza connessione. <release>Versione {version}</release>.",
     mac: "Scarica per macOS",
     others: "Disponibile anche per {windows} e {linux}",
     source: "Open source, con licenza GPL v3. {github}",

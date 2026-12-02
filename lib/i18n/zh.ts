@@ -17,7 +17,7 @@ export const zh: Dict = {
     home: "Promptolog，回到顶部",
   },
   hero: {
-    eyebrow: "桌面应用 · 完全离线 · 版本 {version}",
+    eyebrow: "桌面应用 · 完全离线 · <release>版本 {version}</release>",
     title: "你最好的提示词，不该埋在<em>未命名</em>的标签页里。",
     lede: "在 Promptolog 里，你可以提前写好提示词，按项目整理，一秒找回。在办公室、在火车上，或在没有 Wi-Fi 的万米高空。",
     ctaMac: "下载 macOS 版",
@@ -219,7 +219,7 @@ export const zh: Dict = {
   },
   download: {
     title: "你的下一条提示词，从<em>这里</em>开始。",
-    sub: "无需账号，无需联网。版本 {version}。",
+    sub: "无需账号，无需联网。<release>版本 {version}</release>。",
     mac: "下载 macOS 版",
     others: "也支持 {windows} 和 {linux}",
     source: "开源，采用 GPL v3 许可证。{github}",

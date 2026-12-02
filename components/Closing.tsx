@@ -2,7 +2,7 @@ import { Reveal } from "./Reveal";
 import { AppleIcon } from "./Hero";
 import { LogoMark } from "./Logo";
 import { site } from "@/lib/site";
-import { rich, fill } from "@/lib/rich";
+import { rich, withRelease } from "@/lib/rich";
 import type { Dict } from "@/lib/i18n";
 
 export function Shortcuts({ t }: { t: Dict }) {
@@ -58,7 +58,7 @@ export function Download({ t }: { t: Dict }) {
       <Reveal className="wrap download-inner">
         <LogoMark size={72} />
         <h2>{rich(d.title)}</h2>
-        <p className="sub">{fill(d.sub, { version: site.version })}</p>
+        <p className="sub">{withRelease(d.sub)}</p>
         <div className="cta-row center">
           <a className="btn btn-primary btn-lg" href={site.downloads.mac}>
             <AppleIcon /> {d.mac}

@@ -32,7 +32,7 @@ Tout est dans `lib/site.ts` :
 
 - `downloads.mac`, `downloads.windows`, `downloads.linux` : les liens de téléchargement (pour l'instant ils pointent vers la section `#telecharger` de la page) ;
 - `url` : l'adresse publique du site sans le sous-chemin, utilisée pour les métadonnées Open Graph et `hreflang` ;
-- `version` : le numéro affiché dans le hero et dans l'appel final.
+- `version` : la dernière version de l'app, comme son tag GitHub sans le « v » (`0.1.0`). Le numéro affiché dans le hero et dans l'appel final (`0.1`) en vient, ainsi que le lien vers la page de la release. Dans les textes, la balise `<release>` marque ce qui devient le lien.
 
 ## Langues
 

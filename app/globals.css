@@ -2608,3 +2608,15 @@ html[dir="rtl"] .card-import:hover .shot-tilt {
   color: var(--violet);
   opacity: 0.85;
 }
+
+/* "version 0.1": a link to the release on GitHub, quiet until pointed at. */
+.release-link {
+  color: inherit;
+  text-decoration: underline;
+  text-decoration-color: color-mix(in srgb, currentColor 40%, transparent);
+  text-underline-offset: 3px;
+}
+.release-link:hover {
+  color: var(--violet);
+  text-decoration-color: currentColor;
+}

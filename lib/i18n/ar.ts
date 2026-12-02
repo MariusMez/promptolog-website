@@ -17,7 +17,7 @@ export const ar: Dict = {
     home: "Promptolog، العودة إلى الأعلى",
   },
   hero: {
-    eyebrow: "تطبيق مكتبي · بلا إنترنت 100% · الإصدار {version}",
+    eyebrow: "تطبيق مكتبي · بلا إنترنت 100% · <release>الإصدار {version}</release>",
     title: "أفضل أوامرك تستحق أكثر من تبويب <em>بلا عنوان</em>.",
     lede: "Promptolog هو المكان الذي تكتب فيه أوامرك مسبقًا، وترتّبها حسب المشروع، وتجدها في لحظة. على مكتبك، في القطار، أو على ارتفاع 10,000 متر بلا Wi-Fi.",
     ctaMac: "التنزيل لنظام macOS",
@@ -230,7 +230,7 @@ export const ar: Dict = {
   },
   download: {
     title: "أمرك التالي يبدأ <em>هنا</em>.",
-    sub: "بلا حساب، بلا اتصال. الإصدار {version}.",
+    sub: "بلا حساب، بلا اتصال. <release>الإصدار {version}</release>.",
     mac: "التنزيل لنظام macOS",
     others: "متوفر أيضًا لـ {windows} و{linux}",
     source: "مفتوح المصدر، برخصة GPL v3. {github}",

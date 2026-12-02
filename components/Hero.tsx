@@ -1,6 +1,6 @@
 import { AppWindow } from "./AppWindow";
 import { site } from "@/lib/site";
-import { rich, fill } from "@/lib/rich";
+import { rich, withRelease } from "@/lib/rich";
 import type { Dict } from "@/lib/i18n";
 
 export function Hero({ t }: { t: Dict }) {
@@ -10,7 +10,7 @@ export function Hero({ t }: { t: Dict }) {
       <div className="hero-glow" aria-hidden="true" />
       <div className="wrap hero-copy">
         <p className="eyebrow">
-          <span className="pulse" /> {fill(h.eyebrow, { version: site.version })}
+          <span className="pulse" /> <span>{withRelease(h.eyebrow)}</span>
         </p>
         <h1>{rich(h.title)}</h1>
         <p className="lede">{h.lede}</p>

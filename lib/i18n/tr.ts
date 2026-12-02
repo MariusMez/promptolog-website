@@ -17,7 +17,7 @@ export const tr: Dict = {
     home: "Promptolog, başa dön",
   },
   hero: {
-    eyebrow: "Masaüstü uygulaması · %100 çevrimdışı · sürüm {version}",
+    eyebrow: "Masaüstü uygulaması · %100 çevrimdışı · <release>sürüm {version}</release>",
     title: "En iyi promptların <em>adsız</em> bir sekmeden fazlasını hak ediyor.",
     lede: "Promptolog'da promptlarını önceden yazar, projelere göre düzenler ve bir saniyede bulursun. Ofiste, trende ya da Wi-Fi olmadan 10.000 metre yükseklikte.",
     ctaMac: "macOS için indir",
@@ -219,7 +219,7 @@ export const tr: Dict = {
   },
   download: {
     title: "Bir sonraki promptun <em>burada</em> başlıyor.",
-    sub: "Hesap yok, bağlantı yok. Sürüm {version}.",
+    sub: "Hesap yok, bağlantı yok. <release>Sürüm {version}</release>.",
     mac: "macOS için indir",
     others: "{windows} ve {linux} için de mevcut",
     source: "Açık kaynak, GPL v3 lisansıyla. {github}",

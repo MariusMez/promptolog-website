@@ -18,7 +18,7 @@ export const fr = {
     home: "Promptolog, retour en haut",
   },
   hero: {
-    eyebrow: "App de bureau · 100 % hors ligne · version {version}",
+    eyebrow: "App de bureau · 100 % hors ligne · <release>version {version}</release>",
     title: "Vos meilleurs prompts méritent mieux qu'un onglet <em>sans titre</em>.",
     lede: "Promptolog est l'endroit où vous écrivez vos prompts à l'avance, les rangez par projet et les retrouvez en une seconde. Au bureau, dans le train ou à 10 000 mètres sans Wi-Fi.",
     ctaMac: "Télécharger pour macOS",
@@ -231,7 +231,7 @@ export const fr = {
   },
   download: {
     title: "Votre prochain prompt commence <em>ici</em>.",
-    sub: "Sans compte, sans connexion. Version {version}.",
+    sub: "Sans compte, sans connexion. <release>Version {version}</release>.",
     mac: "Télécharger pour macOS",
     others: "Aussi disponible pour {windows} et {linux}",
     source: "Open source, sous licence GPL v3. {github}",

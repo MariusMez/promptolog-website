@@ -10,7 +10,9 @@ const latest = `${repo}/releases/latest/download`;
 
 export const site = {
   name: "Promptolog",
-  version: "0.1",
+  // Dernière version publiée de l'app, telle que dans son tag GitHub sans le « v » :
+  // c'est elle qui donne le numéro affiché et le lien vers la page de la release.
+  version: "0.1.0",
   // Adresse publique, sans le sous-chemin : il est ajouté par `base`.
   url: "https://promptolog.app",
   // Dépôt public de l'app : le code, les versions et les installateurs.
@@ -23,3 +25,9 @@ export const site = {
     linux: `${latest}/Promptolog_linux_x64.AppImage`,
   },
 };
+
+/** The version as shown on the page: "0.1.0" reads "0.1". */
+export const versionLabel = site.version.replace(/(\.0)+$/, "");
+
+/** The GitHub page of the release the site points at. */
+export const releaseUrl = `${repo}/releases/tag/v${site.version}`;

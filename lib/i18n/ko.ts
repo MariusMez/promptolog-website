@@ -17,7 +17,7 @@ export const ko: Dict = {
     home: "Promptolog, 맨 위로",
   },
   hero: {
-    eyebrow: "데스크톱 앱 · 100% 오프라인 · 버전 {version}",
+    eyebrow: "데스크톱 앱 · 100% 오프라인 · <release>버전 {version}</release>",
     title: "최고의 프롬프트를 <em>제목 없는</em> 탭에 묻어 두지 마세요.",
     lede: "Promptolog에서 프롬프트를 미리 쓰고, 프로젝트별로 정리하고, 1초 만에 다시 찾으세요. 사무실에서도, 기차에서도, Wi-Fi 없는 1만 미터 상공에서도.",
     ctaMac: "macOS용 다운로드",
@@ -219,7 +219,7 @@ export const ko: Dict = {
   },
   download: {
     title: "다음 프롬프트는 <em>여기서</em> 시작됩니다.",
-    sub: "계정 없이, 연결 없이. 버전 {version}.",
+    sub: "계정 없이, 연결 없이. <release>버전 {version}</release>.",
     mac: "macOS용 다운로드",
     others: "{windows}와 {linux}에서도 사용 가능",
     source: "오픈 소스, GPL v3 라이선스. {github}",

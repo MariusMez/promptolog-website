@@ -17,7 +17,7 @@ export const ja: Dict = {
     home: "Promptolog、ページの先頭へ",
   },
   hero: {
-    eyebrow: "デスクトップアプリ · 完全オフライン · バージョン {version}",
+    eyebrow: "デスクトップアプリ · 完全オフライン · <release>バージョン {version}</release>",
     title: "最高のプロンプトを、<em>無題</em>のタブに埋もれさせない。",
     lede: "Promptolog は、プロンプトを前もって書き、プロジェクトごとに整理し、一瞬で見つけ出すための場所です。オフィスでも、電車の中でも、Wi-Fi のない高度1万メートルでも。",
     ctaMac: "macOS 版をダウンロード",
@@ -226,7 +226,7 @@ export const ja: Dict = {
   },
   download: {
     title: "次のプロンプトは、<em>ここ</em>から。",
-    sub: "アカウント不要、接続不要。バージョン {version}。",
+    sub: "アカウント不要、接続不要。<release>バージョン {version}</release>。",
     mac: "macOS 版をダウンロード",
     others: "{windows} と {linux} にも対応",
     source: "オープンソース（GPL v3 ライセンス）。{github}",
