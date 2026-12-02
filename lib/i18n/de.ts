@@ -233,6 +233,7 @@ export const de: Dict = {
     sub: "Ohne Konto, ohne Verbindung. <release>Version {version}</release>.",
     cta: "Für {os} herunterladen",
     others: "Auch für {first} und {second} erhältlich",
+    linuxPackages: "Linux-Pakete:",
     source: "Open Source, unter der Lizenz GPL v3. {github}",
     sourceLink: "Code auf GitHub ansehen",
   },

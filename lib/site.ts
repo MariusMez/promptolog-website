@@ -23,6 +23,8 @@ export const site = {
     mac: `${latest}/Promptolog_macos_universal.dmg`,
     windows: `${latest}/Promptolog_windows_x64_setup.exe`,
     linux: `${latest}/Promptolog_linux_x64.AppImage`,
+    deb: `${latest}/Promptolog_linux_x64.deb`,
+    rpm: `${latest}/Promptolog_linux_x64.rpm`,
   },
 };
 

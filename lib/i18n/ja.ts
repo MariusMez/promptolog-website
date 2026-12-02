@@ -229,6 +229,7 @@ export const ja: Dict = {
     sub: "アカウント不要、接続不要。<release>バージョン {version}</release>。",
     cta: "{os} 版をダウンロード",
     others: "{first} と {second} にも対応",
+    linuxPackages: "Linux パッケージ：",
     source: "オープンソース（GPL v3 ライセンス）。{github}",
     sourceLink: "GitHub でコードを見る",
   },

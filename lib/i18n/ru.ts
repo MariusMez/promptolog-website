@@ -222,6 +222,7 @@ export const ru: Dict = {
     sub: "Без аккаунта, без подключения. <release>Версия {version}</release>.",
     cta: "Скачать для {os}",
     others: "Также есть для {first} и {second}",
+    linuxPackages: "Пакеты для Linux:",
     source: "Открытый исходный код, лицензия GPL v3. {github}",
     sourceLink: "Смотреть код на GitHub",
   },

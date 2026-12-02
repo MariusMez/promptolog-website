@@ -234,6 +234,7 @@ export const fr = {
     sub: "Sans compte, sans connexion. <release>Version {version}</release>.",
     cta: "Télécharger pour {os}",
     others: "Aussi disponible pour {first} et {second}",
+    linuxPackages: "Paquets Linux :",
     source: "Open source, sous licence GPL v3. {github}",
     sourceLink: "Voir le code sur GitHub",
   },

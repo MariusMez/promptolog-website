@@ -58,6 +58,13 @@ export function Download({ t }: { t: Dict }) {
         <h2>{rich(d.title)}</h2>
         <p className="sub">{withRelease(d.sub)}</p>
         <DownloadCta cta={d.cta} others={d.others} rowClass="cta-row center" buttonClass="btn btn-primary btn-lg" othersClass="platforms" othersLinks />
+        <p className="platforms packages">
+          <bdi>{d.linuxPackages}</bdi>{" "}
+          <span dir="ltr">
+            <a href={site.downloads.linux}>AppImage</a> · <a href={site.downloads.deb}>.deb</a> (Debian, Ubuntu) ·{" "}
+            <a href={site.downloads.rpm}>.rpm</a> (Fedora, openSUSE)
+          </span>
+        </p>
         <p className="platforms source">
           {sourceBefore}
           <a href={site.repo}>{d.sourceLink}</a>

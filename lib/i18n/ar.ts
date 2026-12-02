@@ -233,6 +233,7 @@ export const ar: Dict = {
     sub: "بلا حساب، بلا اتصال. <release>الإصدار {version}</release>.",
     cta: "التنزيل لنظام {os}",
     others: "متوفر أيضًا لـ {first} و{second}",
+    linuxPackages: "حزم Linux:",
     source: "مفتوح المصدر، برخصة GPL v3. {github}",
     sourceLink: "اطّلع على الشيفرة على GitHub",
   },

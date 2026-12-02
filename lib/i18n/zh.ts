@@ -222,6 +222,7 @@ export const zh: Dict = {
     sub: "无需账号，无需联网。<release>版本 {version}</release>。",
     cta: "下载 {os} 版",
     others: "也支持 {first} 和 {second}",
+    linuxPackages: "Linux 安装包：",
     source: "开源，采用 GPL v3 许可证。{github}",
     sourceLink: "在 GitHub 上查看代码",
   },

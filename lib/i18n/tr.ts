@@ -222,6 +222,7 @@ export const tr: Dict = {
     sub: "Hesap yok, bağlantı yok. <release>Sürüm {version}</release>.",
     cta: "{os} için indir",
     others: "{first} ve {second} için de mevcut",
+    linuxPackages: "Linux paketleri:",
     source: "Açık kaynak, GPL v3 lisansıyla. {github}",
     sourceLink: "Kodu GitHub'da görün",
   },

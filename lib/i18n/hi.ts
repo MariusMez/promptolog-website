@@ -233,6 +233,7 @@ export const hi: Dict = {
     sub: "कोई अकाउंट नहीं, कोई कनेक्शन नहीं। <release>संस्करण {version}</release>।",
     cta: "{os} के लिए डाउनलोड करें",
     others: "{first} और {second} के लिए भी उपलब्ध",
+    linuxPackages: "Linux पैकेज:",
     source: "ओपन सोर्स, GPL v3 लाइसेंस के तहत। {github}",
     sourceLink: "GitHub पर कोड देखें",
   },
