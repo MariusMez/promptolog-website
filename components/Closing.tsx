@@ -1,5 +1,5 @@
 import { Reveal } from "./Reveal";
-import { AppleIcon } from "./Hero";
+import { DownloadCta } from "./DownloadCta";
 import { LogoMark } from "./Logo";
 import { site } from "@/lib/site";
 import { rich, withRelease } from "@/lib/rich";
@@ -49,8 +49,6 @@ export function Faq({ t }: { t: Dict }) {
 
 export function Download({ t }: { t: Dict }) {
   const d = t.download;
-  const [before, after = ""] = d.others.split("{windows}");
-  const [middle, end = ""] = after.split("{linux}");
   const [sourceBefore, sourceAfter = ""] = d.source.split("{github}");
   return (
     <section className="download" id="telecharger">
@@ -59,18 +57,7 @@ export function Download({ t }: { t: Dict }) {
         <LogoMark size={72} />
         <h2>{rich(d.title)}</h2>
         <p className="sub">{withRelease(d.sub)}</p>
-        <div className="cta-row center">
-          <a className="btn btn-primary btn-lg" href={site.downloads.mac}>
-            <AppleIcon /> {d.mac}
-          </a>
-        </div>
-        <p className="platforms">
-          {before}
-          <a href={site.downloads.windows}>Windows</a>
-          {middle}
-          <a href={site.downloads.linux}>Linux</a>
-          {end}
-        </p>
+        <DownloadCta cta={d.cta} others={d.others} rowClass="cta-row center" buttonClass="btn btn-primary btn-lg" othersClass="platforms" othersLinks />
         <p className="platforms source">
           {sourceBefore}
           <a href={site.repo}>{d.sourceLink}</a>

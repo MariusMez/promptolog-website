@@ -30,7 +30,7 @@ cd /tmp/pages && python3 -m http.server 4321   # http://localhost:4321/promptolo
 
 Tout est dans `lib/site.ts` :
 
-- `downloads.mac`, `downloads.windows`, `downloads.linux` : les liens de téléchargement (pour l'instant ils pointent vers la section `#telecharger` de la page) ;
+- `downloads.mac`, `downloads.windows`, `downloads.linux` : les installateurs de la dernière release GitHub. Les boutons « Télécharger pour … » du haut et du bas proposent celui du système du visiteur (`components/DownloadCta.tsx`), et nomment les deux autres juste en dessous ; la page statique est rendue pour macOS, qui reste le choix sur un téléphone ou un système inconnu ;
 - `url` : l'adresse publique du site sans le sous-chemin, utilisée pour les métadonnées Open Graph et `hreflang` ;
 - `version` : la dernière version de l'app, comme son tag GitHub sans le « v » (`0.1.0`). Le numéro affiché dans le hero et dans l'appel final (`0.1`) en vient, ainsi que le lien vers la page de la release. Dans les textes, la balise `<release>` marque ce qui devient le lien.
 
