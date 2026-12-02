@@ -8,6 +8,7 @@ import { Tour } from "@/components/Tour";
 import { Offline } from "@/components/Offline";
 import { Shortcuts, Faq, Download, Footer } from "@/components/Closing";
 import { getDict, isLocale, DEFAULT_LOCALE } from "@/lib/i18n";
+import { jsonLd } from "@/lib/seo";
 
 export default async function Home({ params }: { params: Promise<{ lang: string }> }) {
   const { lang: raw } = await params;
@@ -15,6 +16,10 @@ export default async function Home({ params }: { params: Promise<{ lang: string 
   const t = getDict(lang);
   return (
     <>
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd(t, lang)).replace(/</g, "\\u003c") }}
+      />
       <Nav t={t} lang={lang} />
       <main>
         <Hero t={t} />

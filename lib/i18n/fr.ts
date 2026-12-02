@@ -3,9 +3,9 @@
 
 export const fr = {
   meta: {
-    title: "Promptolog · L'atelier hors ligne pour vos prompts IA",
+    title: "Promptolog · Gestionnaire de prompts IA gratuit et hors ligne",
     description:
-      "Promptolog est une app de bureau pour écrire vos prompts à l'avance, les ranger par projet et les retrouver en une seconde. 100 % hors ligne, vos prompts restent des fichiers texte.",
+      "Écrivez vos prompts à l'avance, rangez-les par projet, retrouvez-les en une seconde. Gratuit, open source, 100 % hors ligne, sur macOS, Windows et Linux.",
     ogLocale: "fr_FR",
   },
   nav: {

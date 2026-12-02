@@ -1,5 +1,5 @@
 import { base } from "@/lib/site";
-import { LOCALES, LOCALE_NAMES, DEFAULT_LOCALE } from "@/lib/i18n";
+import { LOCALES, LOCALE_NAMES, DEFAULT_LOCALE, HTML_LANG, getDict } from "@/lib/i18n";
 
 // "/" has no content of its own: it sends the visitor to the language of their browser,
 // English when that language is not offered, French when JavaScript is off.
@@ -12,9 +12,13 @@ export default function RootRedirect() {
       <noscript>
         <meta httpEquiv="refresh" content={`0; url=${base}/${DEFAULT_LOCALE}/`} />
       </noscript>
-      <nav style={{ padding: 32, display: "flex", gap: 16, flexWrap: "wrap" }} aria-label="Language">
+      <main style={{ padding: 32, maxWidth: 720 }}>
+        <h1 style={{ margin: "0 0 12px" }}>Promptolog</h1>
+        <p style={{ margin: "0 0 24px", lineHeight: 1.5 }}>{getDict("en").meta.description}</p>
+      </main>
+      <nav style={{ padding: "0 32px 32px", display: "flex", gap: 16, flexWrap: "wrap" }} aria-label="Language">
         {LOCALES.map((l) => (
-          <a key={l} href={`${base}/${l}/`} hrefLang={l} lang={l} style={{ color: "#ab9dff" }}>
+          <a key={l} href={`${base}/${l}/`} hrefLang={HTML_LANG[l] ?? l} lang={HTML_LANG[l] ?? l} style={{ color: "#ab9dff" }}>
             {LOCALE_NAMES[l]}
           </a>
         ))}

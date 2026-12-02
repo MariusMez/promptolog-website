@@ -2,9 +2,9 @@ import type { Dict } from "./fr";
 
 export const zh: Dict = {
   meta: {
-    title: "Promptolog · 为 AI 提示词打造的离线工作台",
+    title: "Promptolog · 免费离线的 AI 提示词管理器",
     description:
-      "Promptolog 是一款桌面应用：提前写好提示词，按项目整理，一秒找回。完全离线，你的提示词始终是普通文本文件。",
+      "提前写好 AI 提示词，按项目整理，一秒找到。免费、开源、完全离线，支持 macOS、Windows 和 Linux。",
     ogLocale: "zh_CN",
   },
   nav: {

@@ -48,7 +48,7 @@ export function Tour({ t }: { t: Dict }) {
                 alt={tt.shots[s.id].alt}
                 width={1280}
                 height={800}
-                loading={k === 0 ? "eager" : "lazy"}
+                loading="lazy"
                 className={k === i ? "on" : ""}
                 aria-hidden={k !== i}
               />

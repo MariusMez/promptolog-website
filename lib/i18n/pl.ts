@@ -2,9 +2,9 @@ import type { Dict } from "./fr";
 
 export const pl: Dict = {
   meta: {
-    title: "Promptolog · Offline'owa pracownia dla twoich promptów AI",
+    title: "Promptolog · Darmowy menedżer promptów AI offline",
     description:
-      "Promptolog to aplikacja desktopowa do pisania promptów z wyprzedzeniem, porządkowania ich według projektów i odnajdywania w sekundę. W 100% offline, a twoje prompty pozostają plikami tekstowymi.",
+      "Pisz prompty z wyprzedzeniem, porządkuj je według projektów i znajduj w sekundę. Darmowa aplikacja open source, w pełni offline, na macOS, Windows i Linux.",
     ogLocale: "pl_PL",
   },
   nav: {

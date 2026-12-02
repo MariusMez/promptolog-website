@@ -62,6 +62,16 @@ public/screens/    vraies captures de l'app (aperçu navigateur `npm run dev` de
 
 Les couleurs reprennent celles de l'app (violet « encre de duplicateur » `#ab9dff` / `#5a3fc8`, fond bleu nuit), avec les polices Atkinson Hyperlegible Next et Mono de l'app et Instrument Serif pour les mots mis en avant.
 
+## Référencement (SEO et moteurs LLM)
+
+- Titre et description par langue : `meta` de chaque fichier de `lib/i18n/` (environ 60 et 155 caractères au plus).
+- `hreflang` et `canonical` sur chaque page, `x-default` sur `/` (le choix de la langue) : `app/[lang]/layout.tsx`.
+- `sitemap.xml` (`app/sitemap.ts`) : les 15 pages, chacune avec ses variantes de langue et son image.
+- `robots.txt` (`app/robots.ts`) : tout est ouvert, y compris aux robots des IA (GPTBot, ClaudeBot, PerplexityBot, Google-Extended…), nommés un par un.
+- `llms.txt` (`app/llms.txt/route.ts`, voir llmstxt.org) : l'app résumée en Markdown pour les assistants IA, construite depuis les textes anglais.
+- Données structurées JSON-LD dans chaque page (`lib/seo.ts`) : `WebSite`, `SoftwareApplication` (gratuit, GPL v3, macOS/Windows/Linux, liens de téléchargement) et `FAQPage`.
+- Images de partage (Open Graph, Twitter) : `public/og/<langue>.jpg`, 1200 × 630, avec le titre du hero de chaque langue. Après un changement de titre : `npm run build && npm run og`, puis commiter les images.
+
 ## Mettre à jour les captures
 
 Les images de `public/screens/` viennent de l'aperçu navigateur de l'app (`npm run dev` dans le dépôt `promptolog`), en 1280 × 800 à densité 2, converties en WebP. L'interface de l'app est en anglais, c'est pourquoi la réplique du hero l'est aussi.

@@ -2,9 +2,9 @@ import type { Dict } from "./fr";
 
 export const en: Dict = {
   meta: {
-    title: "Promptolog · The offline workshop for your AI prompts",
+    title: "Promptolog · Free, offline prompt manager for AI",
     description:
-      "Promptolog is a desktop app to write your prompts ahead of time, file them by project and find them again in a second. 100% offline, and your prompts stay plain text files.",
+      "Write your AI prompts ahead of time, file them by project and find them in a second. Free, open source and 100% offline, for macOS, Windows and Linux.",
     ogLocale: "en_US",
   },
   nav: {

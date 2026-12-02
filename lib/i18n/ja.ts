@@ -2,9 +2,9 @@ import type { Dict } from "./fr";
 
 export const ja: Dict = {
   meta: {
-    title: "Promptolog · AIプロンプトのためのオフライン作業場",
+    title: "Promptolog · 無料・オフラインの AI プロンプト管理アプリ",
     description:
-      "Promptolog は、プロンプトを前もって書き、プロジェクトごとに整理し、一瞬で見つけ出すためのデスクトップアプリです。完全オフラインで、プロンプトはテキストファイルのまま残ります。",
+      "AI プロンプトを前もって書き、プロジェクトごとに整理し、一瞬で見つける。無料・オープンソース・完全オフライン。macOS、Windows、Linux に対応。",
     ogLocale: "ja_JP",
   },
   nav: {

@@ -2,9 +2,9 @@ import type { Dict } from "./fr";
 
 export const ko: Dict = {
   meta: {
-    title: "Promptolog · AI 프롬프트를 위한 오프라인 작업실",
+    title: "Promptolog · 무료 오프라인 AI 프롬프트 관리 앱",
     description:
-      "Promptolog는 프롬프트를 미리 써 두고, 프로젝트별로 정리하고, 1초 만에 다시 찾는 데스크톱 앱입니다. 100% 오프라인이며 프롬프트는 텍스트 파일 그대로 남습니다.",
+      "AI 프롬프트를 미리 쓰고, 프로젝트별로 정리하고, 바로 찾으세요. 무료 오픈 소스, 완전 오프라인, macOS·Windows·Linux 지원.",
     ogLocale: "ko_KR",
   },
   nav: {

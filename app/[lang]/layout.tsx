@@ -25,12 +25,26 @@ export async function generateMetadata({ params }: { params: Promise<{ lang: str
       canonical: `${base}/${lang}/`,
       languages: Object.fromEntries([...LOCALES.map((l) => [HTML_LANG[l] ?? l, `${base}/${l}/`]), ["x-default", `${base}/`]]),
     },
+    applicationName: site.name,
+    authors: [{ name: "MariusMez", url: "https://github.com/MariusMez" }],
+    creator: "MariusMez",
+    category: "software",
+    robots: { index: true, follow: true, "max-image-preview": "large", "max-snippet": -1 },
     openGraph: {
       title: t.meta.title,
       description: t.meta.description,
       type: "website",
+      siteName: site.name,
       locale: t.meta.ogLocale,
+      alternateLocale: LOCALES.filter((l) => l !== lang).map((l) => getDict(l).meta.ogLocale),
       url: `${base}/${lang}/`,
+      images: [{ url: `${base}/og/${lang}.jpg`, width: 1200, height: 630, alt: t.meta.title }],
+    },
+    twitter: {
+      card: "summary_large_image",
+      title: t.meta.title,
+      description: t.meta.description,
+      images: [`${base}/og/${lang}.jpg`],
     },
   };
 }

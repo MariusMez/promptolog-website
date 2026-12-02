@@ -2,9 +2,9 @@ import type { Dict } from "./fr";
 
 export const tr: Dict = {
   meta: {
-    title: "Promptolog · Yapay zekâ promptların için çevrimdışı atölye",
+    title: "Promptolog · Ücretsiz, çevrimdışı yapay zekâ prompt yöneticisi",
     description:
-      "Promptolog, promptlarını önceden yazman, projelere göre düzenlemen ve bir saniyede bulman için bir masaüstü uygulamasıdır. Tamamen çevrimdışı; promptların düz metin dosyası olarak kalır.",
+      "Promptlarını önceden yaz, projelere göre düzenle ve bir saniyede bul. Ücretsiz, açık kaynak ve tamamen çevrimdışı; macOS, Windows ve Linux için.",
     ogLocale: "tr_TR",
   },
   nav: {

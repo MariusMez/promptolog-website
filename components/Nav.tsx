@@ -1,6 +1,6 @@
 import { Logo } from "./Logo";
 import { base, site } from "@/lib/site";
-import { LOCALES, LOCALE_NAMES, type Dict, type Locale } from "@/lib/i18n";
+import { LOCALES, LOCALE_NAMES, HTML_LANG, type Dict, type Locale } from "@/lib/i18n";
 
 export function Nav({ t, lang }: { t: Dict; lang: Locale }) {
   return (
@@ -21,7 +21,7 @@ export function Nav({ t, lang }: { t: Dict; lang: Locale }) {
           <ul>
             {LOCALES.map((l) => (
               <li key={l}>
-                <a href={`${base}/${l}/`} hrefLang={l} lang={l} aria-current={l === lang ? "page" : undefined}>
+                <a href={`${base}/${l}/`} hrefLang={HTML_LANG[l] ?? l} lang={HTML_LANG[l] ?? l} aria-current={l === lang ? "page" : undefined}>
                   <span>{l.toUpperCase()}</span> {LOCALE_NAMES[l]}
                 </a>
               </li>
