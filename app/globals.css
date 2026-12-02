@@ -2605,6 +2605,6 @@ html[dir="rtl"] .card-import:hover .shot-tilt {
 
 /* Footer heart: small and a little faded, so it stays a wink. */
 .heart {
-  font-size: 0.85em;
-  opacity: 0.8;
+  color: var(--violet);
+  opacity: 0.85;
 }
