@@ -89,7 +89,7 @@ export function Footer({ t }: { t: Dict }) {
           <LogoMark size={22} /> Promptolog
         </span>
         <span className="muted">
-          {t.footer.tagline} © {new Date().getFullYear()}
+          {t.footer.tagline} <span className="heart" aria-hidden="true">💜</span> · © {new Date().getFullYear()}
         </span>
         <nav aria-label={t.footer.aria}>
           <a href="#fonctionnalites">{t.nav.features}</a>

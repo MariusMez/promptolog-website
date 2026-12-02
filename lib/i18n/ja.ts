@@ -233,7 +233,7 @@ export const ja: Dict = {
     sourceLink: "GitHub でコードを見る",
   },
   footer: {
-    tagline: "オフラインで、丁寧に書かれました。",
+    tagline: "心を込めてプロンプト",
     aria: "フッター",
   },
 };

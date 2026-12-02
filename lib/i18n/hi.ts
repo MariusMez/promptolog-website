@@ -237,7 +237,7 @@ export const hi: Dict = {
     sourceLink: "GitHub पर कोड देखें",
   },
   footer: {
-    tagline: "ऑफ़लाइन लिखा गया, ध्यान से।",
+    tagline: "प्रॉम्प्ट किया गया, प्यार से",
     aria: "फ़ुटर",
   },
 };

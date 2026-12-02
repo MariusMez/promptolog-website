@@ -226,7 +226,7 @@ export const nl: Dict = {
     sourceLink: "Bekijk de code op GitHub",
   },
   footer: {
-    tagline: "Offline geschreven, met zorg.",
+    tagline: "Met zorg geprompt",
     aria: "Voettekst",
   },
 };

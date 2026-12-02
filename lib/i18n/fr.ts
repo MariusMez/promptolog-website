@@ -238,7 +238,7 @@ export const fr = {
     sourceLink: "Voir le code sur GitHub",
   },
   footer: {
-    tagline: "Écrit hors ligne, avec soin.",
+    tagline: "Prompté avec soin",
     aria: "Pied de page",
   },
 };

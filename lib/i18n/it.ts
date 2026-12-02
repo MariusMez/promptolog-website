@@ -237,7 +237,7 @@ export const it: Dict = {
     sourceLink: "Vedi il codice su GitHub",
   },
   footer: {
-    tagline: "Scritto offline, con cura.",
+    tagline: "Promptato con cura",
     aria: "Piè di pagina",
   },
 };

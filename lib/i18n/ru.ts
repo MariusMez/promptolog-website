@@ -226,7 +226,7 @@ export const ru: Dict = {
     sourceLink: "Смотреть код на GitHub",
   },
   footer: {
-    tagline: "Написано офлайн, с заботой.",
+    tagline: "Промпты с любовью",
     aria: "Подвал сайта",
   },
 };

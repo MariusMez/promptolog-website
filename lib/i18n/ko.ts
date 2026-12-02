@@ -226,7 +226,7 @@ export const ko: Dict = {
     sourceLink: "GitHub에서 코드 보기",
   },
   footer: {
-    tagline: "오프라인에서, 정성껏 썼습니다.",
+    tagline: "정성껏 프롬프트했습니다",
     aria: "바닥글",
   },
 };

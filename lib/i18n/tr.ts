@@ -226,7 +226,7 @@ export const tr: Dict = {
     sourceLink: "Kodu GitHub'da görün",
   },
   footer: {
-    tagline: "Çevrimdışı ve özenle yazıldı.",
+    tagline: "Özenle promptlandı",
     aria: "Alt bilgi",
   },
 };

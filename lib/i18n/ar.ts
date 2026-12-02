@@ -237,7 +237,7 @@ export const ar: Dict = {
     sourceLink: "اطّلع على الشيفرة على GitHub",
   },
   footer: {
-    tagline: "كُتب بلا إنترنت، بعناية.",
+    tagline: "صُنع بالأوامر، بعناية",
     aria: "تذييل الصفحة",
   },
 };

@@ -226,7 +226,7 @@ export const zh: Dict = {
     sourceLink: "在 GitHub 上查看代码",
   },
   footer: {
-    tagline: "离线写就，用心打磨。",
+    tagline: "用心写下每个提示词",
     aria: "页脚",
   },
 };
