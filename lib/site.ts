@@ -12,7 +12,7 @@ export const site = {
   name: "Promptolog",
   // Dernière version publiée de l'app, telle que dans son tag GitHub sans le « v » :
   // c'est elle qui donne le numéro affiché et le lien vers la page de la release.
-  version: "0.1.0",
+  version: "0.2.0",
   // Adresse publique, sans le sous-chemin : il est ajouté par `base`.
   url: "https://promptolog.app",
   // Dépôt public de l'app : le code, les versions et les installateurs.
