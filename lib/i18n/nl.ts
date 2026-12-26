@@ -125,7 +125,7 @@ export const nl: Dict = {
     sources: {
       k: "Je AI-tools",
       title: "Haal terug wat je elders hebt getypt.",
-      text: "Promptolog kan de lokale geschiedenis van Claude Code, Codex en Gemini CLI lezen en daaruit je prompts importeren, en verder niets: geen antwoorden, geen tooluitvoer.",
+      text: "Promptolog kan de lokale geschiedenis van Claude Code, de Claude-app (Code-sessies, en Cowork op macOS), Codex en Gemini CLI lezen en daaruit je prompts importeren, en verder niets: geen antwoorden, geen tooluitvoer.",
     },
     import: {
       k: "Importeren",
@@ -156,8 +156,8 @@ export const nl: Dict = {
   offline: {
     kicker: "Echt offline",
     title: "Schrijf boven de wolken. <em>Plak na de landing.</em>",
-    text: "Promptolog heeft geen internet nodig. Geen account, geen server, geen verplichte synchronisatie. De enige mogelijke netwerkverbinding gaat naar je eigen Ollama, op je eigen computer, en alleen als jij dat wilt.",
-    checks: ["Geen account aan te maken, geen gegevens verstuurd", "Lettertypen en bronnen ingebouwd: niets wordt online geladen", "Bestandstoegang beperkt tot je persoonlijke map"],
+    text: "Promptolog heeft geen internet nodig. Geen account, geen server, geen verplichte synchronisatie. De app maakt maar twee netwerkverbindingen, en je kunt ze allebei missen: met je eigen Ollama, op je eigen computer, en één keer per dag met GitHub, om te weten of er een nieuwe versie is.",
+    checks: ["Geen account aan te maken, geen prompts verstuurd", "Lettertypen en bronnen ingebouwd: niets wordt online geladen", "Bestandstoegang beperkt tot je persoonlijke map"],
     pass: {
       aria: "Voorbeeld van een instapkaart: 23 prompts geschreven op een vlucht Parijs – San Francisco zonder wifi",
       mode: "Vliegtuigmodus",
@@ -206,7 +206,7 @@ export const nl: Dict = {
     title: "Goed om te weten <em>vóór je installeert</em>.",
     items: [
       ["Heb ik een account nodig?", "Nee. Promptolog installeer en gebruik je zonder account, zonder registratie en zonder internetverbinding."],
-      ["Worden mijn prompts ergens naartoe gestuurd?", "Nee. Ze blijven in een map op je computer, standaard ~/Promptolog. De enige mogelijke netwerkuitwisseling is met Ollama op je eigen computer, als je die hebt geïnstalleerd."],
+      ["Worden mijn prompts ergens naartoe gestuurd?", "Nee. Ze blijven in een map op je computer, standaard ~/Promptolog. Als je Ollama hebt geïnstalleerd, communiceert de app ermee op je eigen computer. Eén keer per dag vraagt de app ook aan GitHub of er een nieuwe versie is, zonder iets over jou of je prompts te versturen; met een vakje in de instellingen zet je die controle uit."],
       ["Hoe synchroniseer ik tussen meerdere computers?", "Zet de map met prompts in iCloud Drive of Dropbox, of maak er een Git-repository van. Promptolog leest de map opnieuw in telkens als het venster de focus terugkrijgt."],
       ["Is Ollama verplicht?", "Nee. Alles werkt zonder, ook het automatisch groeperen bij importeren, dat op trefwoorden is gebaseerd. Ollama voegt alleen suggesties toe: groeperen met een model, opsommen wat een prompt mist, een herschrijving voorstellen."],
       ["Op welke systemen draait Promptolog?", "macOS, Windows en Linux. De app is gebouwd met Tauri: licht en snel opgestart."],

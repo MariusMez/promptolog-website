@@ -18,7 +18,7 @@ ${plain(t.hero.lede)}
 Key facts:
 - Desktop app for macOS, Windows and Linux. Latest version: ${versionLabel} (${releaseUrl}).
 - Free and open source, under the GPL v3 licence. Code: ${site.repo}
-- 100% offline: no account, no server. The only optional network call goes to a local Ollama server.
+- Works 100% offline: no account, no server. Two optional network calls: a local Ollama server, and GitHub once a day to look for a new version (can be turned off in Settings).
 - Each prompt is a plain .txt file, in one folder per project, under ~/Promptolog.
 - The app's interface is in English; prompts can be written in any language.
 

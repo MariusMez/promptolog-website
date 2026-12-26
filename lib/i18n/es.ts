@@ -132,7 +132,7 @@ export const es: Dict = {
     sources: {
       k: "Tus herramientas de IA",
       title: "Recupera lo que escribiste en otro sitio.",
-      text: "Promptolog puede leer el historial local de Claude Code, Codex y Gemini CLI e importar tus prompts, nada más: ni respuestas, ni salidas de herramientas.",
+      text: "Promptolog puede leer el historial local de Claude Code, de la app Claude (sesiones de Code, y Cowork en macOS), de Codex y de Gemini CLI, e importar tus prompts, nada más: ni respuestas, ni salidas de herramientas.",
     },
     import: {
       k: "Importación",
@@ -163,9 +163,9 @@ export const es: Dict = {
   offline: {
     kicker: "Sin conexión, de verdad",
     title: "Escribe sobre las nubes. <em>Pega al aterrizar.</em>",
-    text: "Promptolog no necesita Internet. Sin cuenta, sin servidor, sin sincronización impuesta. La única llamada de red posible va a tu propio Ollama, en tu propio equipo, y solo si tú quieres.",
+    text: "Promptolog no necesita Internet. Sin cuenta, sin servidor, sin sincronización impuesta. La app solo hace dos llamadas de red, y puedes prescindir de ambas: a tu propio Ollama, en tu propio equipo, y a GitHub, una vez al día, para saber si hay una versión nueva.",
     checks: [
-      "Ninguna cuenta que crear, ningún dato enviado",
+      "Ninguna cuenta que crear, ningún prompt enviado",
       "Fuentes y recursos incluidos: nada se carga desde Internet",
       "Acceso a archivos limitado a tu carpeta personal",
     ],
@@ -217,7 +217,7 @@ export const es: Dict = {
     title: "Conviene saberlo <em>antes de instalar</em>.",
     items: [
       ["¿Hace falta crear una cuenta?", "No. Promptolog se instala y se usa sin cuenta, sin registro y sin conexión a Internet."],
-      ["¿Se envían mis prompts a alguna parte?", "No. Se quedan en una carpeta de tu ordenador, ~/Promptolog por defecto. El único intercambio de red posible es con Ollama, en tu propio equipo, si lo has instalado."],
+      ["¿Se envían mis prompts a alguna parte?", "No. Se quedan en una carpeta de tu ordenador, ~/Promptolog por defecto. Si has instalado Ollama, la app se comunica con él en tu propio equipo. Una vez al día, también pregunta a GitHub si hay una versión nueva, sin enviar nada sobre ti ni sobre tus prompts; una casilla en los ajustes desactiva esa comprobación."],
       ["¿Cómo sincronizo entre varios ordenadores?", "Pon la carpeta de prompts en iCloud Drive o Dropbox, o conviértela en un repositorio Git. Promptolog vuelve a leer la carpeta cada vez que su ventana recupera el foco."],
       ["¿Es obligatorio Ollama?", "No. Todo funciona sin él, incluida la agrupación automática al importar, que se basa en palabras clave. Ollama solo añade sugerencias: agrupar con un modelo, enumerar lo que le falta a un prompt, proponer una reescritura."],
       ["¿En qué sistemas funciona Promptolog?", "macOS, Windows y Linux. La app está hecha con Tauri: es ligera y arranca rápido."],

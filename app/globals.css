@@ -1760,6 +1760,10 @@ summary:focus-visible,
   min-width: 0;
 }
 
+.src-row b {
+  flex: none;
+}
+
 .src-row code {
   margin-left: auto;
   font-size: 0.72rem;

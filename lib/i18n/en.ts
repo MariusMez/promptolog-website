@@ -132,7 +132,7 @@ export const en: Dict = {
     sources: {
       k: "Your AI tools",
       title: "Bring back what you typed elsewhere.",
-      text: "Promptolog can read the local history of Claude Code, Codex and Gemini CLI and import your prompts from it, nothing else: no answers, no tool output.",
+      text: "Promptolog can read the local history of Claude Code, the Claude desktop app (Code sessions, and Cowork on macOS), Codex and Gemini CLI, and import your prompts from it, nothing else: no answers, no tool output.",
     },
     import: {
       k: "Import",
@@ -163,9 +163,9 @@ export const en: Dict = {
   offline: {
     kicker: "Offline, for real",
     title: "Write above the clouds. <em>Paste when you land.</em>",
-    text: "Promptolog doesn't need the Internet. No account, no server, no forced sync. The only network call it can make goes to your own Ollama, on your own machine, and only if you want it to.",
+    text: "Promptolog doesn't need the Internet. No account, no server, no forced sync. The app only makes two network calls, and you can do without both: your own Ollama, on your own machine, and GitHub, once a day, to learn whether there is a new version.",
     checks: [
-      "No account to create, no data sent anywhere",
+      "No account to create, no prompt sent anywhere",
       "Fonts and resources built in: nothing is loaded online",
       "File access limited to your home folder",
     ],
@@ -217,7 +217,7 @@ export const en: Dict = {
     title: "Good to know <em>before installing</em>.",
     items: [
       ["Do I need an account?", "No. Promptolog installs and runs with no account, no sign-up and no Internet connection."],
-      ["Are my prompts sent anywhere?", "No. They stay in a folder on your computer, ~/Promptolog by default. The only possible network exchange is with Ollama, on your own machine, if you installed it."],
+      ["Are my prompts sent anywhere?", "No. They stay in a folder on your computer, ~/Promptolog by default. If you installed Ollama, the app talks to it on your own machine. Once a day, it also asks GitHub whether there is a new version, sending nothing about you or your prompts; a box in Settings turns that check off."],
       ["How do I sync between several computers?", "Put the prompts folder in iCloud Drive or Dropbox, or make it a Git repository. Promptolog reads the folder again each time its window gets the focus back."],
       ["Is Ollama required?", "No. Everything works without it, including the automatic grouping on import, which is based on keywords. Ollama only adds suggestions: grouping with a model, listing what a prompt is missing, suggesting a rewrite."],
       ["Which systems does Promptolog run on?", "macOS, Windows and Linux. The app is built with Tauri: it is light and starts fast."],

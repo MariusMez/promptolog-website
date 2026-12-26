@@ -125,7 +125,7 @@ export const zh: Dict = {
     sources: {
       k: "你的 AI 工具",
       title: "找回你在别处输入的内容。",
-      text: "Promptolog 可以读取 Claude Code、Codex 和 Gemini CLI 的本地历史，只导入你的提示词：不含回答，不含工具输出。",
+      text: "Promptolog 可以读取 Claude Code、Claude 桌面应用（Code 会话，以及 macOS 上的 Cowork）、Codex 和 Gemini CLI 的本地历史，只导入你的提示词：不含回答，不含工具输出。",
     },
     import: {
       k: "导入",
@@ -156,8 +156,8 @@ export const zh: Dict = {
   offline: {
     kicker: "真正的离线",
     title: "在云端之上书写，<em>落地后粘贴。</em>",
-    text: "Promptolog 不需要联网。没有账号，没有服务器，没有强制同步。唯一可能的网络请求，是在你愿意时发往你自己电脑上的 Ollama。",
-    checks: ["无需创建账号，不发送任何数据", "字体和资源全部内置：不从网上加载任何内容", "文件访问仅限你的个人文件夹"],
+    text: "Promptolog 不需要联网。没有账号，没有服务器，没有强制同步。应用只有两种网络请求，而且都可以不用：发往你自己电脑上的 Ollama，以及每天一次向 GitHub 查询是否有新版本。",
+    checks: ["无需创建账号，不发送任何提示词", "字体和资源全部内置：不从网上加载任何内容", "文件访问仅限你的个人文件夹"],
     pass: {
       aria: "示意登机牌：在没有 Wi-Fi 的巴黎至旧金山航班上写了 23 条提示词",
       mode: "飞行模式",
@@ -206,7 +206,7 @@ export const zh: Dict = {
     title: "<em>安装前</em>值得了解。",
     items: [
       ["需要注册账号吗？", "不需要。Promptolog 无需账号、无需注册、无需联网即可安装使用。"],
-      ["我的提示词会被发送到别处吗？", "不会。它们保存在你电脑上的一个文件夹里，默认是 ~/Promptolog。唯一可能的网络交互，是与你自己电脑上的 Ollama（如果你安装了）。"],
+      ["我的提示词会被发送到别处吗？", "不会。它们保存在你电脑上的一个文件夹里，默认是 ~/Promptolog。如果你安装了 Ollama，应用会在你自己的电脑上与它通信。应用每天还会向 GitHub 查询一次是否有新版本，不会发送任何关于你或你的提示词的信息；这项检查可以在设置中关闭。"],
       ["如何在多台电脑之间同步？", "把提示词文件夹放进 iCloud Drive 或 Dropbox，或者把它做成 Git 仓库。每当窗口重新获得焦点，Promptolog 都会重新读取该文件夹。"],
       ["必须安装 Ollama 吗？", "不必。没有它一切照常运行，包括导入时基于关键词的自动分组。Ollama 只是提供额外建议：用模型分组、列出提示词缺少的信息、给出改写。"],
       ["Promptolog 支持哪些系统？", "macOS、Windows 和 Linux。应用基于 Tauri 构建，轻巧且启动迅速。"],

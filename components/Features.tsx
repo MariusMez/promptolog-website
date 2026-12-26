@@ -128,6 +128,7 @@ export function Features({ t }: { t: Dict }) {
             <div dir="ltr" className="viz-sources" aria-hidden="true">
               {[
                 ["Claude Code", "~/.claude/history.jsonl", true],
+                ["Claude desktop", "~/.claude/projects", true],
                 ["Codex", "~/.codex/sessions", true],
                 ["Gemini CLI", "~/.gemini/tmp", false],
               ].map(([n, p, on]) => (

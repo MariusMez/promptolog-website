@@ -125,7 +125,7 @@ export const tr: Dict = {
     sources: {
       k: "Yapay zekâ araçların",
       title: "Başka yerde yazdıklarını geri getir.",
-      text: "Promptolog, Claude Code, Codex ve Gemini CLI'nin yerel geçmişini okuyup yalnızca promptlarını içe aktarabilir: yanıtlar ve araç çıktıları hariç.",
+      text: "Promptolog, Claude Code, Claude uygulaması (Code oturumları ve macOS'ta Cowork), Codex ve Gemini CLI'nin yerel geçmişini okuyup yalnızca promptlarını içe aktarabilir: yanıtlar ve araç çıktıları hariç.",
     },
     import: {
       k: "İçe aktarma",
@@ -156,8 +156,8 @@ export const tr: Dict = {
   offline: {
     kicker: "Gerçekten çevrimdışı",
     title: "Bulutların üstünde yaz. <em>İnince yapıştır.</em>",
-    text: "Promptolog'un internete ihtiyacı yok. Hesap yok, sunucu yok, zorunlu senkronizasyon yok. Mümkün olan tek ağ isteği, yalnızca sen istersen, kendi bilgisayarındaki Ollama'ya gider.",
-    checks: ["Hesap oluşturma yok, veri gönderimi yok", "Yazı tipleri ve kaynaklar dahili: çevrimiçi hiçbir şey yüklenmez", "Dosya erişimi kişisel klasörünle sınırlı"],
+    text: "Promptolog'un internete ihtiyacı yok. Hesap yok, sunucu yok, zorunlu senkronizasyon yok. Uygulama yalnızca iki ağ isteği yapar ve ikisinden de vazgeçebilirsin: biri kendi bilgisayarındaki Ollama'ya, diğeri yeni bir sürüm olup olmadığını öğrenmek için günde bir kez GitHub'a.",
+    checks: ["Hesap oluşturma yok, prompt gönderimi yok", "Yazı tipleri ve kaynaklar dahili: çevrimiçi hiçbir şey yüklenmez", "Dosya erişimi kişisel klasörünle sınırlı"],
     pass: {
       aria: "Temsili biniş kartı: Wi-Fi olmayan Paris – San Francisco uçuşunda yazılan 23 prompt",
       mode: "Uçak modu",
@@ -206,7 +206,7 @@ export const tr: Dict = {
     title: "<em>Kurmadan önce</em> bilmekte fayda var.",
     items: [
       ["Hesap gerekiyor mu?", "Hayır. Promptolog hesapsız, kayıtsız ve internet bağlantısı olmadan kurulur ve kullanılır."],
-      ["Promptlarım bir yere gönderiliyor mu?", "Hayır. Bilgisayarındaki bir klasörde, varsayılan olarak ~/Promptolog'da kalırlar. Mümkün olan tek ağ alışverişi, kuruluysa kendi bilgisayarındaki Ollama ile olur."],
+      ["Promptlarım bir yere gönderiliyor mu?", "Hayır. Bilgisayarındaki bir klasörde, varsayılan olarak ~/Promptolog'da kalırlar. Ollama kuruluysa uygulama onunla kendi bilgisayarında iletişim kurar. Günde bir kez de GitHub'a yeni bir sürüm olup olmadığını sorar; seninle veya promptlarınla ilgili hiçbir şey göndermez ve bu denetim ayarlardan kapatılabilir."],
       ["Birden fazla bilgisayar arasında nasıl senkronize ederim?", "Prompt klasörünü iCloud Drive ya da Dropbox'a koy veya bir Git deposuna dönüştür. Promptolog, penceresi her odak kazandığında klasörü yeniden okur."],
       ["Ollama zorunlu mu?", "Hayır. Anahtar kelimelere dayanan içe aktarma sırasındaki otomatik gruplama dahil her şey onsuz çalışır. Ollama yalnızca öneri ekler: bir modelle gruplama, bir promptta eksik olanları listeleme, yeni bir yazım önerme."],
       ["Promptolog hangi sistemlerde çalışır?", "macOS, Windows ve Linux. Uygulama Tauri ile yapıldı: hafif ve hızlı açılır."],

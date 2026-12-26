@@ -125,7 +125,7 @@ export const pl: Dict = {
     sources: {
       k: "Twoje narzędzia AI",
       title: "Odzyskaj to, co wpisałeś gdzie indziej.",
-      text: "Promptolog potrafi czytać lokalną historię Claude Code, Codex i Gemini CLI i importować z niej twoje prompty, nic więcej: żadnych odpowiedzi ani wyników narzędzi.",
+      text: "Promptolog potrafi czytać lokalną historię Claude Code, aplikacji Claude (sesje Code, a na macOS także Cowork), Codex i Gemini CLI i importować z niej twoje prompty, nic więcej: żadnych odpowiedzi ani wyników narzędzi.",
     },
     import: {
       k: "Import",
@@ -156,8 +156,8 @@ export const pl: Dict = {
   offline: {
     kicker: "Naprawdę offline",
     title: "Pisz ponad chmurami. <em>Wklejaj po wylądowaniu.</em>",
-    text: "Promptolog nie potrzebuje internetu. Bez konta, bez serwera, bez narzuconej synchronizacji. Jedyne możliwe połączenie sieciowe idzie do twojej własnej Ollamy, na twoim własnym komputerze, i tylko jeśli tego chcesz.",
-    checks: ["Bez zakładania konta, żadne dane nie są wysyłane", "Czcionki i zasoby wbudowane: nic nie ładuje się z sieci", "Dostęp do plików ograniczony do folderu domowego"],
+    text: "Promptolog nie potrzebuje internetu. Bez konta, bez serwera, bez narzuconej synchronizacji. Aplikacja nawiązuje tylko dwa połączenia sieciowe i bez obu możesz się obejść: z twoją własną Ollamą, na twoim własnym komputerze, i raz dziennie z GitHubem, żeby sprawdzić, czy jest nowa wersja.",
+    checks: ["Bez zakładania konta, żadne prompty nie są wysyłane", "Czcionki i zasoby wbudowane: nic nie ładuje się z sieci", "Dostęp do plików ograniczony do folderu domowego"],
     pass: {
       aria: "Przykładowa karta pokładowa: 23 prompty napisane w locie Paryż – San Francisco bez Wi-Fi",
       mode: "Tryb samolotowy",
@@ -206,7 +206,7 @@ export const pl: Dict = {
     title: "Warto wiedzieć <em>przed instalacją</em>.",
     items: [
       ["Czy potrzebne jest konto?", "Nie. Promptolog instaluje się i działa bez konta, rejestracji i połączenia z internetem."],
-      ["Czy moje prompty są gdzieś wysyłane?", "Nie. Zostają w folderze na twoim komputerze, domyślnie ~/Promptolog. Jedyna możliwa wymiana sieciowa to Ollama na twoim własnym komputerze, jeśli ją zainstalowałeś."],
+      ["Czy moje prompty są gdzieś wysyłane?", "Nie. Zostają w folderze na twoim komputerze, domyślnie ~/Promptolog. Jeśli masz zainstalowaną Ollamę, aplikacja łączy się z nią na twoim własnym komputerze. Raz dziennie pyta też GitHuba, czy jest nowa wersja, nie wysyłając niczego o tobie ani o twoich promptach; to sprawdzanie można wyłączyć w ustawieniach."],
       ["Jak synchronizować kilka komputerów?", "Umieść folder z promptami w iCloud Drive lub Dropbox albo zrób z niego repozytorium Git. Promptolog odczytuje folder ponownie za każdym razem, gdy okno odzyskuje fokus."],
       ["Czy Ollama jest wymagana?", "Nie. Wszystko działa bez niej, łącznie z automatycznym grupowaniem przy imporcie, opartym na słowach kluczowych. Ollama dodaje tylko sugestie: grupowanie modelem, listę braków w prompcie, propozycję nowej wersji."],
       ["Na jakich systemach działa Promptolog?", "macOS, Windows i Linux. Aplikacja jest zbudowana w Tauri: jest lekka i szybko się uruchamia."],
